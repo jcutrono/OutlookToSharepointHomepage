@@ -18,18 +18,18 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Save Outlook Attachments to SharePoint Automatically</title>
-    <meta name="description" content="Save Outlook email attachments to SharePoint without leaving your inbox. Smart folder routing, custom file naming, attachments saved as their own files, and Save on Send for outgoing files.">
+    <title>How to Save Outlook Attachments to SharePoint, Automatically</title>
+    <meta name="description" content="How to save Outlook email attachments to a SharePoint folder: the built-in ways and their limits, and an add-in that files them in one click, renamed your way.">
     <link rel="canonical" href="https://filemy.email/use-cases/outlook-attachments-to-sharepoint">
     <link rel="icon" type="image/png" href="/assets/favicon.png">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://filemy.email/use-cases/outlook-attachments-to-sharepoint">
-    <meta property="og:title" content="Save Outlook Attachments to SharePoint Automatically">
-    <meta property="og:description" content="Save Outlook email attachments to SharePoint without leaving your inbox. Smart folder routing, custom file naming, and Save on Send.">
-    <meta property="og:image" content="https://filemy.email/assets/logo.svg">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Save Outlook Attachments to SharePoint Automatically">
-    <meta name="twitter:description" content="Save Outlook email attachments to SharePoint without leaving your inbox.">
+    <meta property="og:title" content="How to Save Outlook Attachments to SharePoint, Automatically">
+    <meta property="og:description" content="Save Outlook email attachments to the right SharePoint folder in one click or by rule, renamed your way, with the email filed beside them.">
+    <meta property="og:image" content="https://filemy.email/assets/screenshots/screenshot-save-panel.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Save Outlook Attachments to SharePoint, Automatically">
+    <meta name="twitter:description" content="Save Outlook email attachments to the right SharePoint folder in one click or by rule, renamed your way.">
     <link rel="stylesheet" href="/assets/styles.css">
     <script type="application/ld+json">
     {
@@ -59,7 +59,31 @@
                 "name": "How do I save Outlook attachments to SharePoint?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Open the email in Outlook, open the FileMy.Email add-in panel, choose a SharePoint library and folder, and press File email. Attachments upload directly to SharePoint with the file names you've configured. You can save attachments alongside the email or in a dedicated subfolder."
+                    "text": "Open the email in Outlook and click the FileMy.Email icon in the ribbon. Accept the suggested SharePoint folder or choose one in the pane's folder tree, tick Also save attachments as separate files, and press File email. The email is saved as an .eml or a PDF, and each attachment uploads beside it, or into an attachment subfolder, named by your file-naming template."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I save Outlook attachments to SharePoint without an add-in?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, with extra steps. Download the attachment and upload it to the SharePoint library, save it into a library you've synced to your computer with the OneDrive app, or build a Power Automate flow that saves the attachments of new mail. The add-in does it from inside the email: it suggests the folder, names the file, and files the email with it."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can attachments be saved to SharePoint automatically?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Save on Send files the attachments you send seconds after you hit Send. Write a rule, such as a vendor's domain plus Has attachments, and Clean up files every unfiled Inbox email it matches in one click. Turn on Auto-Archive before you head out and mail your rules match files itself while you're away. Turn on saving attachments separately by default in Settings, and each attachment also lands as its own file."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does it work in Outlook on the web and on a Mac?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. It works in Outlook on the web, the new Outlook for Windows, classic Outlook for Windows and Outlook for Mac. Your filing rules and learned folder suggestions follow your account across all of them."
                 }
             },
             {
@@ -127,6 +151,18 @@
         .screenshot-slot { max-width: 720px; margin: 24px auto; text-align: center; }
         .screenshot-slot img { max-width: 100%; height: auto; border: 1px solid #e6e6e6; border-radius: 8px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
 
+        .howto { padding: 32px 0; border-top: 1px solid #eee; }
+        .howto h2 { font-size: 1.4rem; color: #1a1a1a; margin-bottom: 12px; border: 0; }
+        .howto h3 { font-size: 1.05rem; font-weight: 600; color: #1a1a1a; margin: 24px 0 8px; }
+        .howto p { font-size: 1rem; color: #444; margin-bottom: 12px; }
+        .howto ol { margin: 0 0 12px 22px; color: #444; }
+        .howto ol li { margin-bottom: 8px; }
+        .howto ul { list-style: none; margin: 0; padding: 0; }
+        .howto ul li { padding: 12px 0; border-bottom: 1px solid #eee; font-size: 0.95rem; color: #555; }
+        .howto ul li:last-child { border-bottom: 0; }
+        .howto ul li strong { color: #1a1a1a; }
+        .related { font-size: 0.92rem; color: #555; margin-top: 16px; }
+
         .lede { padding: 32px 0; border-top: 1px solid #eee; }
         .lede h2 { font-size: 1.4rem; color: #1a1a1a; margin-bottom: 12px; border: 0; }
         .lede p { font-size: 1rem; color: #444; margin-bottom: 12px; }
@@ -189,8 +225,28 @@
         </div>
 
         <div class="screenshot-slot">
-            <img src="/assets/screenshots/screenshot-attachments.png" alt="FileMy.Email add-in showing attachment save options" onerror="this.style.display='none'">
+            <img src="/assets/screenshots/screenshot-save-panel.png" width="2880" height="1640" alt="The FileMy.Email pane in Outlook on the web beside an email with one attachment: Save as Email (.eml) or PDF, the Also save attachments as separate files option, two matching rules' folders, and the File email button" loading="lazy" decoding="async" onerror="this.style.display='none'">
         </div>
+
+        <section class="howto" id="how-to">
+            <h2>How to save Outlook attachments to SharePoint</h2>
+            <ol>
+                <li>Open the email in Outlook on the web, the new Outlook for Windows, classic Outlook for Windows or Outlook for Mac, and click the FileMy.Email icon in the ribbon.</li>
+                <li>Accept the suggested SharePoint folder, or choose one in the pane's folder tree. Type part of a folder's name and the search finds it in every site at once.</li>
+                <li>Tick <strong>Also save attachments as separate files</strong>. Make it your default in Settings and it's ticked every time.</li>
+                <li>Press <strong>File email</strong>. The email is saved as an .eml or a PDF, and each attachment uploads beside it, or into an attachment subfolder, named by your file-naming template.</li>
+            </ol>
+            <p>To stop doing it by hand, write a rule, such as a vendor's domain plus <em>Has attachments</em>. Clean up then files every unfiled Inbox email the rule matches in one click, and Save on Send files the attachments you send seconds after you hit Send.</p>
+
+            <h3>Without an add-in</h3>
+            <p>Outlook and SharePoint can get an attachment into a library on their own, with more steps:</p>
+            <ul>
+                <li><strong>Download, then upload.</strong> Download the attachment from Outlook, open the library in SharePoint, and upload it. It works in any Outlook, but it's two steps for every file, the file keeps whatever name the sender gave it, and the email it came with stays in Outlook.</li>
+                <li><strong>Save into a synced library.</strong> If the library is synced to your computer with the OneDrive app, save or drag the attachment from Outlook into that folder. Everyone who files needs the library synced on their own computer, and the file still keeps the sender's name.</li>
+                <li><strong>Save to OneDrive.</strong> Outlook on the web and the new Outlook can save an attachment to OneDrive. That's your own OneDrive, not your team's SharePoint library, so the file still has to be moved.</li>
+                <li><strong>Power Automate.</strong> A flow can save the attachments of new mail to a SharePoint library on its own. Someone has to build and maintain it, and sending each client's or vendor's files to their own folder is logic you build into the flow.</li>
+            </ul>
+        </section>
 
         <section class="lede">
             <h2>Attachments are where filing falls apart</h2>
@@ -257,13 +313,26 @@
                 <h3>Onboarding documents</h3>
                 <p>I-9s, W-4s, signed offer letters arrive by email. They land in the new hire's folder, with the email's sender, subject and date in your library columns, ready for HR review.</p>
             </div>
+            <p class="related">By industry: <a href="/industries/legal">email filing for law firms</a>, <a href="/industries/accounting">for accounting firms</a> and <a href="/industries/property-management">for property management</a>. Filing the email itself? See <a href="/use-cases/save-outlook-email-to-sharepoint">how to save Outlook email to SharePoint</a>.</p>
         </section>
 
         <section class="faq-section">
             <h2>Frequently asked questions</h2>
             <div class="faq-item">
                 <h3>How do I save Outlook attachments to SharePoint?</h3>
-                <p>Open the email, open the add-in panel, pick a SharePoint folder, and press File email. Attachments upload directly with the file names from your template.</p>
+                <p>Open the email in Outlook and click the FileMy.Email icon in the ribbon. Accept the suggested SharePoint folder or choose one in the pane's folder tree, tick <strong>Also save attachments as separate files</strong>, and press <strong>File email</strong>. The email is saved as an .eml or a PDF, and each attachment uploads beside it, or into an attachment subfolder, named by your file-naming template.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can I save Outlook attachments to SharePoint without an add-in?</h3>
+                <p>Yes, with extra steps. Download the attachment and upload it to the SharePoint library, save it into a library you've synced to your computer with the OneDrive app, or build a Power Automate flow that saves the attachments of new mail. The add-in does it from inside the email: it suggests the folder, names the file, and files the email with it.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can attachments be saved to SharePoint automatically?</h3>
+                <p>Yes. Save on Send files the attachments you send seconds after you hit Send. Write a rule, such as a vendor's domain plus Has attachments, and Clean up files every unfiled Inbox email it matches in one click. Turn on Auto-Archive before you head out and mail your rules match files itself while you're away. Turn on saving attachments separately by default in Settings, and each attachment also lands as its own file.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Does it work in Outlook on the web and on a Mac?</h3>
+                <p>Yes. It works in Outlook on the web, the new Outlook for Windows, classic Outlook for Windows and Outlook for Mac. Your filing rules and learned folder suggestions follow your account across all of them.</p>
             </div>
             <div class="faq-item">
                 <h3>Can attachments be renamed automatically?</h3>
