@@ -1,0 +1,68 @@
+name: IndexNow
+
+# Once GitHub Pages has published a commit, tell IndexNow (Bing, Yandex, Seznam, Naver)
+# which pages it changed, so they recrawl them instead of waiting on the sitemap.
+# The key is public by design: IndexNow checks it against the file at keyLocation.
+on:
+  workflow_run:
+    workflows: [pages-build-deployment]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Submit every URL in sitemap.xml, not only the pages the last commit changed
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  HOST: filemy.email
+  KEY: 7a9132768b4ec53491482907702b4262
+
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 2
+
+      - name: List the pages to submit
+        env:
+          SUBMIT_ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.all }}
+        run: |
+          set -euo pipefail
+          [ "$(tr -d '[:space:]' < "$KEY.txt")" = "$KEY" ] || { echo "::error::$KEY.txt is missing or doesn't hold the key"; exit 1; }
+
+          grep -oE '<loc>[^<]+</loc>' sitemap.xml | sed -E 's#</?loc>##g' | sort -u > sitemap-urls.txt
+
+          if [ "$SUBMIT_ALL" = true ]; then
+            cp sitemap-urls.txt urls.txt
+          else
+            # index.html is /, foo.html is /foo, dir/foo.html is /dir/foo (GitHub Pages drops .html).
+            git diff --name-only HEAD~1 HEAD -- '*.html' \
+              | sed -E 's#(^|/)index\.html$#\1#; s#\.html$##; s#^#https://'"$HOST"'/#' \
+              | sort -u > changed-urls.txt
+            # Only pages the sitemap lists, so redirects and noindex pages stay out.
+            comm -12 changed-urls.txt sitemap-urls.txt > urls.txt
+          fi
+
+          echo "Pages to submit:"; cat urls.txt
+          echo "COUNT=$(grep -c . urls.txt || true)" >> "$GITHUB_ENV"
+
+      - name: Submit to IndexNow
+        if: env.COUNT != '0'
+        run: |
+          set -euo pipefail
+          jq -n --arg host "$HOST" --arg key "$KEY" --rawfile urls urls.txt \
+            '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt",
+              urlList: ($urls | split("\n") | map(select(length > 0)))}' > body.json
+          status=$(curl -sS -o response.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @body.json)
+          echo "IndexNow answered HTTP $status"; cat response.txt
+          # 200 = submitted, 202 = accepted while the key is still being checked.
+          case "$status" in 200|202) ;; *) exit 1 ;; esac
