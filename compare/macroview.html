@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <!-- Consent Mode defaults, before any tag: off in the EEA, UK and Switzerland until Accept, on elsewhere until Decline. The banner is /assets/cookie-banner.js. -->
+    <script>
+    window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+    gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+    gtag('set','ads_data_redaction',true);
+    try{var fmeConsent=localStorage.getItem('fme_consent');if(fmeConsent==='granted'||fmeConsent==='denied'){gtag('consent','update',{ad_storage:fmeConsent,ad_user_data:fmeConsent,ad_personalization:fmeConsent,analytics_storage:fmeConsent});}}catch(e){}
+    </script>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -8,14 +17,6 @@
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-WMH8P2QB');</script>
     <!-- End Google Tag Manager -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8QC98XTWTR"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-8QC98XTWTR');
-    </script>
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MacroView Mail vs FileMy.Email — Pricing &amp; Features</title>
     <meta name="description" content="MacroView Mail vs FileMy.Email: pricing tiers, the 10-seat minimum, learned suggestions vs configurable filing, and DMS scope. Every claim sourced.">
@@ -323,7 +324,7 @@
         </section>
 
         <footer>
-            <a href="/pricing">Pricing</a> &middot; <a href="/setup">Setup Guide</a> &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a> &middot; <a href="#" onclick="revealEmail(event, this)">Contact Support</a><br><br>
+            <a href="/pricing">Pricing</a> &middot; <a href="/setup">Setup Guide</a> &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a> &middot; <a href="#" onclick="revealEmail(event, this)">Contact Support</a> &middot; <a href="#" data-cookie-settings>Cookie settings</a><br><br>
             &copy; 2026 FileMy.Email
         </footer>
     </div>
@@ -340,5 +341,6 @@
         }
     </script>
     <script src="/assets/cookie-banner.js" defer></script>
+    <script src="/assets/site-events.js" defer></script>
 </body>
 </html>

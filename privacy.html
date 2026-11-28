@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <!-- Consent Mode defaults, before any tag: off in the EEA, UK and Switzerland until Accept, on elsewhere until Decline. The banner is /assets/cookie-banner.js. -->
+    <script>
+    window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+    gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+    gtag('set','ads_data_redaction',true);
+    try{var fmeConsent=localStorage.getItem('fme_consent');if(fmeConsent==='granted'||fmeConsent==='denied'){gtag('consent','update',{ad_storage:fmeConsent,ad_user_data:fmeConsent,ad_personalization:fmeConsent,analytics_storage:fmeConsent});}}catch(e){}
+    </script>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -8,16 +17,6 @@
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-WMH8P2QB');</script>
     <!-- End Google Tag Manager -->
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8QC98XTWTR"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-8QC98XTWTR');
-    </script>
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy — FileMy.Email</title>
     <meta name="description" content="Privacy policy for FileMy.Email — what the website and the Outlook add-in collect, the cookies we use, how we protect your data, and your privacy rights (GDPR, UK GDPR, and CCPA).">
@@ -83,7 +82,7 @@
 
     <div class="container">
         <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: November 16, 2026</p>
+        <p class="updated">Last updated: November 28, 2026</p>
 
         <p class="lead">This policy explains how <strong>FileMy.Email</strong> handles personal data across two things: our <strong>website</strong> at filemy.email, and the <strong>Outlook add-in</strong> ("the Add-in") that saves your emails and attachments to SharePoint or OneDrive. The two are very different in what they touch, so we describe them separately below.</p>
 
@@ -93,8 +92,9 @@
 
         <h2>Part A — The Website (filemy.email)</h2>
 
-        <h3>Analytics</h3>
-        <p>When you visit our website, we use <strong>Google Analytics 4</strong> and <strong>Google Tag Manager</strong> to understand how the site is used (which pages are visited, how visitors arrive, and general usage trends). This involves data such as your IP address, device and browser type, approximate location (derived from IP), pages viewed, and referring website. This data is collected through cookies (see the table below) and is processed by Google on our behalf.</p>
+        <h3>Analytics and Ad Measurement</h3>
+        <p>When you visit our website, we use <strong>Google Analytics 4</strong>, loaded through <strong>Google Tag Manager</strong>, to understand how the site is used (which pages are visited, how visitors arrive, and general usage trends). When we advertise with <strong>Google Ads</strong>, we also measure which ads bring visitors to the site and whether they go on to start a checkout, start a trial or subscription, or open the Add-in's Microsoft Marketplace listing. This involves data such as your IP address, device and browser type, approximate location (derived from IP), pages viewed, the referring website or ad, and those actions. This data is collected through cookies (see the table below) and is processed by Google on our behalf.</p>
+        <p><strong>Your choice.</strong> In the UK, the EEA and Switzerland, these cookies stay off until you choose <strong>Accept</strong> in our cookie banner. Everywhere else they are on unless you choose <strong>Decline</strong>. You can change your choice at any time with the <a href="#" data-cookie-settings>Cookie settings</a> link at the foot of every page. While they are off, Google sets no analytics or advertising cookies and receives only basic signals without cookies or identifiers, such as that a page was viewed.</p>
 
         <h3>Hosting</h3>
         <p>Our website is hosted on <strong>GitHub Pages</strong> and delivered through <strong>Cloudflare</strong>, which also provides DNS for our domains. Both process your IP address and request details to serve the site and protect it from abuse.</p>
@@ -105,25 +105,26 @@
         <h3>Support</h3>
         <p>If you email us, we receive your email address and whatever you include in your message, and we keep that correspondence so we can help you and maintain a support record.</p>
 
-        <h3>Cookies We Use</h3>
-        <p>A cookie is a small file stored on your device. We show a notice about cookies when you first visit. The cookies and similar technologies on our website are:</p>
+        <h3 id="cookies">Cookies We Use</h3>
+        <p>A cookie is a small file stored on your device. When you first visit, our cookie banner asks whether you accept analytics and advertising cookies. The cookies and similar technologies on our website are:</p>
         <div class="table-wrap">
         <table class="cookies">
             <thead>
                 <tr><th>Cookie / storage</th><th>Set by</th><th>Purpose</th><th>Type</th><th>Retention</th></tr>
             </thead>
             <tbody>
-                <tr><td><code>_ga</code>, <code>_ga_&lt;id&gt;</code></td><td>Google Analytics</td><td>Distinguish visitors and measure site usage</td><td>Analytics</td><td>Up to 2 years</td></tr>
-                <tr><td>Google Tag Manager container</td><td>Google Tag Manager</td><td>Loads and manages our analytics tags</td><td>Analytics / tag management</td><td>Session / per tag</td></tr>
+                <tr><td><code>_ga</code>, <code>_ga_&lt;id&gt;</code></td><td>Google Analytics</td><td>Distinguish visitors and measure site usage</td><td>Analytics (your choice)</td><td>Up to 2 years</td></tr>
+                <tr><td><code>_gcl_au</code>, <code>_gcl_aw</code></td><td>Google Ads</td><td>Connect a visit that came from one of our ads to a later checkout, trial, subscription or Marketplace visit</td><td>Advertising (your choice)</td><td>90 days</td></tr>
+                <tr><td>Google Tag Manager container</td><td>Google Tag Manager</td><td>Loads and manages our analytics and ad measurement tags</td><td>Tag management</td><td>Session / per tag</td></tr>
                 <tr><td><code>__stripe_mid</code>, <code>__stripe_sid</code></td><td>Stripe</td><td>Secure checkout and fraud prevention on pages with the buy button</td><td>Strictly necessary</td><td>Session to 1 year</td></tr>
-                <tr><td><code>fme_cookie_notice_v1</code></td><td>FileMy.Email</td><td>Remembers that you dismissed our cookie notice (stored in your browser only)</td><td>Strictly necessary</td><td>Until cleared</td></tr>
+                <tr><td><code>fme_consent</code></td><td>FileMy.Email</td><td>Remembers whether you accepted or declined analytics and advertising cookies (stored in your browser only)</td><td>Strictly necessary</td><td>Until cleared</td></tr>
             </tbody>
         </table>
         </div>
-        <p>You can block or delete cookies through your browser settings, and you can opt out of Google Analytics using Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">opt-out browser add-on</a>. Blocking strictly necessary cookies may affect checkout.</p>
+        <p>Change your choice with the <a href="#" data-cookie-settings>Cookie settings</a> link at the foot of every page. You can also block or delete cookies through your browser settings, and you can opt out of Google Analytics using Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">opt-out browser add-on</a>. Blocking strictly necessary cookies may affect checkout.</p>
 
         <h3>Legal Basis (UK / EEA visitors)</h3>
-        <p>Where UK GDPR or EU GDPR applies, we rely on: your <strong>consent</strong> and our <strong>legitimate interest</strong> in understanding and improving our website for analytics; the <strong>performance of a contract</strong> with you to process your purchase; and our <strong>legitimate interest</strong> in security and fraud prevention for Stripe's necessary cookies.</p>
+        <p>Where UK GDPR or EU GDPR applies, we rely on: your <strong>consent</strong> for analytics and ad measurement cookies, which you give or refuse in our cookie banner and can withdraw at any time; the <strong>performance of a contract</strong> with you to process your purchase; and our <strong>legitimate interest</strong> in security and fraud prevention for Stripe's necessary cookies.</p>
 
         <h2>Part B — The Outlook Add-in</h2>
         <p>The Add-in files emails and attachments into your organization's own SharePoint or OneDrive. To do that, our service, hosted on Microsoft Azure in the United States, reads each message from Microsoft 365 and writes it to the folder you chose. This section explains exactly what the service reads, what it keeps, and for how long.</p>
@@ -169,7 +170,7 @@
         <p>We do not sell your personal information. We share data only with the service providers needed to run FileMy.Email:</p>
         <ul>
             <li><strong>Microsoft</strong> — Microsoft Azure hosts the Add-in's service, its database, logs and encryption keys in the East US region, and sends our internal alert emails. The Add-in reads from and files into your own Microsoft 365 tenant. (<a href="https://privacy.microsoft.com/privacystatement" rel="noopener" target="_blank">privacy statement</a>)</li>
-            <li><strong>Google</strong> — website analytics (<a href="https://policies.google.com/privacy" rel="noopener" target="_blank">privacy policy</a>)</li>
+            <li><strong>Google</strong> — website analytics and ad measurement (<a href="https://policies.google.com/privacy" rel="noopener" target="_blank">privacy policy</a>)</li>
             <li><strong>Stripe</strong> — payment processing (<a href="https://stripe.com/privacy" rel="noopener" target="_blank">privacy policy</a>)</li>
             <li><strong>Cloudflare</strong> — DNS for our domains and delivery of our website. Add-in traffic does not pass through Cloudflare. (<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">privacy policy</a>)</li>
             <li><strong>GitHub</strong> — hosting for our website (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">privacy statement</a>)</li>
@@ -180,7 +181,7 @@
         <p>We are based in the United States, and the Add-in's service and data are hosted in Microsoft Azure's East US region. Our service providers (including Microsoft, Google, Stripe, Cloudflare and GitHub) process data in the United States and other countries. If you are outside the United States, including in the UK, the EEA or Canada, your personal data will be transferred to the United States. Where required, these transfers rely on appropriate safeguards such as the <strong>EU–US and UK Data Privacy Framework</strong> and/or <strong>Standard Contractual Clauses</strong> (with the UK Addendum / IDTA) put in place by these providers.</p>
 
         <h2>Data Retention</h2>
-        <p>We keep website analytics data for up to 26 months, payment records for as long as required for tax and accounting law, and support correspondence for as long as needed to assist you.</p>
+        <p>We keep website analytics data for up to 14 months, payment records for as long as required for tax and accounting law, and support correspondence for as long as needed to assist you.</p>
         <p>Add-in data is kept while your organization's subscription is active. We delete it within 30 days after the subscription is cancelled or we receive a verified deletion request, apart from the payment records above. When an administrator removes a user's seat, they can choose to delete that user's data at the same time. The service's logs are deleted automatically after 30 days, and database backups after 8 hours. Files you have saved stay in your SharePoint or OneDrive and are not affected.</p>
 
         <h2>Your Privacy Rights</h2>
@@ -200,7 +201,7 @@
         <p>Questions about this policy? Visit <a href="https://filemy.email">filemy.email</a> or <a href="#" onclick="revealEmail(event, this)">contact support</a>.</p>
 
         <footer>
-            <a href="/">Home</a> &middot; <a href="/pricing">Pricing</a> &middot; <a href="/terms">Terms of Service</a> &middot; <a href="#" onclick="revealEmail(event, this)">Contact Support</a><br><br>
+            <a href="/">Home</a> &middot; <a href="/pricing">Pricing</a> &middot; <a href="/terms">Terms of Service</a> &middot; <a href="#" onclick="revealEmail(event, this)">Contact Support</a> &middot; <a href="#" data-cookie-settings>Cookie settings</a><br><br>
             &copy; 2026 FileMy.Email
         </footer>
     </div>
@@ -217,5 +218,6 @@
         }
     </script>
     <script src="/assets/cookie-banner.js" defer></script>
+    <script src="/assets/site-events.js" defer></script>
 </body>
 </html>

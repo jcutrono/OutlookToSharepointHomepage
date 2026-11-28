@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Consent Mode defaults, before any tag: off in the EEA, UK and Switzerland until Accept, on elsewhere until Decline. The banner is /assets/cookie-banner.js. -->
+    <script>
+    window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+    gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+    gtag('set','ads_data_redaction',true);
+    try{var fmeConsent=localStorage.getItem('fme_consent');if(fmeConsent==='granted'||fmeConsent==='denied'){gtag('consent','update',{ad_storage:fmeConsent,ad_user_data:fmeConsent,ad_personalization:fmeConsent,analytics_storage:fmeConsent});}}catch(e){}
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WMH8P2QB');</script>
+    <!-- End Google Tag Manager -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanks for signing up — FileMy.Email</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <style>
+        .lead { font-size: 1.05rem; color: #444; margin-bottom: 24px; }
+        ol.steps { margin: 0 0 24px 22px; }
+        ol.steps li { margin-bottom: 16px; color: #444; }
+        ol.steps li strong { color: #1a1a1a; }
+    </style>
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WMH8P2QB"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div class="top-nav">
+        <a href="/" class="brand">
+            <img src="/assets/favicon.png" alt="Logo">
+            FileMy.Email
+        </a>
+        <nav>
+            <a href="/pricing">Pricing</a>
+            <a href="/setup">Setup</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <h1>Thanks for signing up</h1>
+        <p class="lead">Three steps get your team filing:</p>
+
+        <ol class="steps">
+            <li><strong>Install the add-in.</strong> Get it from <a href="https://marketplace.microsoft.com/en-us/product/WA200011735">Microsoft Marketplace</a> for yourself, or deploy it to everyone from the Microsoft 365 admin center. The <a href="/setup">Setup guide</a> covers both.</li>
+            <li><strong>Grant admin consent once.</strong> A Microsoft 365 admin approves FileMy.Email for your organization. <a href="/entra-setup">Entra ID Setup</a> shows how, and how to choose who manages seats.</li>
+            <li><strong>Open FileMy.Email in Outlook and sign in.</strong> If you entered your Microsoft 365 Tenant ID at checkout, your seats are already linked to your organization. If you didn't, an admin opens FileMy.Email, finds <em>Activate your purchase</em>, and chooses <strong>Activate for my organization</strong>. We match the purchase by the email address you paid with.</li>
+        </ol>
+
+        <p>To change seats or billing, <a href="https://billing.stripe.com/p/login/28E6oJ78vcW0bY29dQak000">manage your subscription</a>. Questions? <a href="#" onclick="revealEmail(event, this)">Contact support</a>.</p>
+
+        <footer>
+            <a href="/">Home</a> &middot; <a href="/pricing">Pricing</a> &middot; <a href="/setup">Setup Guide</a> &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a> &middot; <a href="#" data-cookie-settings>Cookie settings</a><br><br>
+            &copy; 2026 FileMy.Email
+        </footer>
+    </div>
+
+    <script>
+        // Stripe sends new subscribers here with ?session_id={CHECKOUT_SESSION_ID}, after a
+        // checkout that starts the free trial. Record it once: the ID goes to Google Ads as the
+        // transaction ID, and it comes off the address so a reload doesn't record it again.
+        (function () {
+            var m = /[?&]session_id=(cs_[A-Za-z0-9_]+)/.exec(location.search);
+            if (!m) return;
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: 'start_trial', transaction_id: m[1] });
+            try { history.replaceState(null, '', location.pathname); } catch (e) {}
+        })();
+
+        function revealEmail(e, el) {
+            e.preventDefault();
+            var u = 'support', d = 'filemy.email';
+            var addr = u + '@' + d;
+            el.href = 'mail' + 'to:' + addr;
+            el.textContent = addr;
+            el.onclick = null;
+            window.location.href = el.href;
+        }
+    </script>
+    <script src="/assets/cookie-banner.js" defer></script>
+    <script src="/assets/site-events.js" defer></script>
+</body>
+</html>
