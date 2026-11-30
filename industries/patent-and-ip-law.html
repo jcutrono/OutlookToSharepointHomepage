@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Consent Mode defaults, before any tag: off in the EEA, UK and Switzerland until Accept, on elsewhere until Decline. The banner is /assets/cookie-banner.js. -->
+    <script>
+    window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+    gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+    gtag('set','ads_data_redaction',true);
+    try{var fmeConsent=localStorage.getItem('fme_consent');if(fmeConsent==='granted'||fmeConsent==='denied'){gtag('consent','update',{ad_storage:fmeConsent,ad_user_data:fmeConsent,ad_personalization:fmeConsent,analytics_storage:fmeConsent});}}catch(e){}
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WMH8P2QB');</script>
+    <!-- End Google Tag Manager -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patent &amp; IP Law Firm Email Filing: Outlook to SharePoint</title>
+    <meta name="description" content="Outlook add-in for patent and IP firms: file docketing and client email to SharePoint matter folders by the matter number, from shared mailboxes too.">
+    <link rel="canonical" href="https://filemy.email/industries/patent-and-ip-law">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://filemy.email/industries/patent-and-ip-law">
+    <meta property="og:title" content="Email Filing for Patent and IP Law Firms">
+    <meta property="og:description" content="File docketing and client email from Outlook into SharePoint matter folders by the matter number in the subject.">
+    <meta property="og:image" content="https://filemy.email/assets/logo.svg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Email Filing for Patent and IP Law Firms">
+    <meta name="twitter:description" content="File docketing and client email from Outlook into SharePoint matter folders by the matter number in the subject.">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "FileMy.Email",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Windows, Web",
+        "url": "https://filemy.email/industries/patent-and-ip-law",
+        "description": "Outlook add-in that files patent and IP firms' email into SharePoint matter folders by rules on the matter number in the subject, from personal and shared docketing mailboxes, saving the files inside digitally signed email as their own files.",
+        "offers": {
+            "@type": "Offer",
+            "price": "10.00",
+            "priceCurrency": "USD",
+            "priceValidUntil": "2027-12-31",
+            "availability": "https://schema.org/InStock"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Can FileMy.Email file email by matter number?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Write a rule on the Rules tab with the condition Subject contains and the matter number, such as 104237, and pick the matter's SharePoint folder. The rule finds the number anywhere in the subject, ignoring case, whoever sent the email. Use the whole number: a short one such as 1042 is also found inside 104237."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Why not file by sender, the way most tools do?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Because one foreign associate or client writes about many matters. FileMy.Email learns a folder for each outside address you file email from, so once you've filed one associate's mail to several matters, every one of those folders matches their next email, and Auto-Archive would file it to each. A matter-number rule marked Stop here files the email to its own matter only, and you can remove a learned folder on the Rules tab."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can our docketing team file from a shared mailbox?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Open the email in the shared docketing mailbox and file it from the FileMy.Email pane: the email, its attachments or the whole thread. Your matter rules suggest the folder there too. Where you can edit that mailbox, the email is tagged Filed by FileMy.Email, so everyone who works in it can see it's been filed. Auto-Archive and Clean up cover only your own mailbox, and emails can't be dragged from a shared mailbox. It works in Outlook on the web, the new Outlook for Windows and classic Outlook for Windows (version 2304 or later). A Microsoft 365 admin approves one extra permission the first time anyone opens FileMy.Email on a message in a shared mailbox."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can it file digitally signed (S/MIME) email from foreign associates?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Microsoft 365 keeps a signed email's attachments inside its signature, a single file named smime.p7m. When you save attachments as separate files, FileMy.Email opens the signature and saves the PDFs and other files inside it as their own files. It doesn't check the signature, because filing isn't a decision to trust it. Encrypted email is different: only the recipient's key opens it, so its attachments aren't saved as their own files. Outlook on the web won't run add-ins on some signed emails, so drag those from your own mailbox onto the pinned pane instead."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I keep file names short when subjects are long?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Add a length to any token in your file-name template. {Subject:20} keeps at most 20 characters of the subject, ending in … when it's cut, so {YYYY-MM-DD} - {SenderName} - {Subject:20} gives short names that sort by date. The preview in Settings shows the result before you save it."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does it connect to our docketing system or DMS?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. FileMy.Email files email into SharePoint and OneDrive folders. It doesn't connect to docketing software or to a document management system such as NetDocuments or Clio."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Are emails or attachments stored on your servers?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Our service reads each message from Microsoft 365 with your firm's credentials and writes it straight into your SharePoint, holding the content in memory only while it's filed. Emails and attachments are never stored on our servers. The service runs on Microsoft Azure in the United States, and our privacy policy lists exactly what metadata it keeps."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What does it cost?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "$10/month covers 3 users, such as an attorney, a paralegal and a docketing clerk. Additional users are $3/month each. It starts with a 7-day free trial, then bills monthly with no annual contract."
+                }
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://filemy.email/"},
+            {"@type": "ListItem", "position": 2, "name": "For Law Firms", "item": "https://filemy.email/industries/legal"},
+            {"@type": "ListItem", "position": 3, "name": "For Patent and IP Law Firms", "item": "https://filemy.email/industries/patent-and-ip-law"}
+        ]
+    }
+    </script>
+    <style>
+        body { line-height: 1.6; }
+        .container { padding: 0 24px; }
+        header { padding: 48px 0 0; text-align: center; }
+        .vertical-tag { display: inline-block; background: #f0f6ff; color: #1b6ec2; padding: 4px 14px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 16px; }
+        h1 { font-size: 2rem; font-weight: 700; color: #1a1a1a; margin-bottom: 12px; }
+        .tagline { font-size: 1.15rem; color: #555; max-width: 620px; margin: 0 auto; }
+        .cta { text-align: center; padding: 32px 0; }
+        .cta-subtext { font-size: 0.85rem; color: #777; margin-top: 12px; }
+
+        .screenshot-slot { max-width: 720px; margin: 24px auto; text-align: center; }
+        .screenshot-slot img { max-width: 100%; height: auto; border: 1px solid #e6e6e6; border-radius: 8px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+
+        .pain-section { padding: 32px 0; border-top: 1px solid #eee; }
+        .pain-section h2 { font-size: 1.4rem; color: #1a1a1a; margin-bottom: 12px; border: 0; }
+        .pain-section p { font-size: 1rem; color: #444; margin-bottom: 14px; }
+        .pain-list { background: #fff8f0; border-left: 4px solid #d97706; padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 16px 0; }
+        .pain-list ul { margin: 0; padding-left: 20px; }
+        .pain-list li { font-size: 0.92rem; color: #555; margin-bottom: 6px; }
+
+        .why-section { padding: 40px 0; border-top: 1px solid #eee; }
+        .why-section h2 { font-size: 1.4rem; color: #1a1a1a; margin-bottom: 16px; border: 0; }
+        .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 16px; }
+        .why-item { background: #f8fafb; border-left: 4px solid #1b6ec2; padding: 16px 20px; border-radius: 0 8px 8px 0; }
+        .why-item h3 { font-size: 0.95rem; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
+        .why-item p { font-size: 0.88rem; color: #555; }
+        .why-item code, .faq-item code { font-size: 0.85em; background: #eef2f5; padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere; }
+
+        .workflow-section { padding: 40px 0; border-top: 1px solid #eee; }
+        .workflow-section h2 { font-size: 1.4rem; color: #1a1a1a; margin-bottom: 16px; border: 0; }
+        .workflow-step { padding: 16px 0; border-bottom: 1px solid #eee; }
+        .workflow-step:last-child { border-bottom: 0; }
+        .workflow-step h3 { font-size: 1rem; font-weight: 600; color: #1a1a1a; margin-bottom: 4px; }
+        .workflow-step p { font-size: 0.92rem; color: #555; }
+
+        .related { font-size: 0.92rem; color: #555; padding: 24px 0 8px; border-top: 1px solid #eee; }
+
+        .faq-section { padding: 40px 0; border-top: 1px solid #eee; }
+        .faq-section h2 { font-size: 1.4rem; color: #1a1a1a; margin-bottom: 16px; border: 0; }
+        .faq-item { margin-bottom: 20px; }
+        .faq-item h3 { font-size: 0.98rem; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
+        .faq-item p { font-size: 0.92rem; color: #555; }
+
+        @media (max-width: 600px) {
+            .why-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 1.6rem; }
+            .tagline { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WMH8P2QB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <div class="top-nav">
+        <a href="/" class="brand"><img src="/assets/favicon.png" alt="Logo"> FileMy.Email</a>
+        <nav>
+            <a href="/pricing">Pricing</a>
+            <a href="/setup">Setup</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="vertical-tag">For Patent &amp; IP Firms</div>
+            <h1>Email Filing for Patent and IP Law Firms</h1>
+            <p class="tagline">File docketing and client email from Outlook into your SharePoint matter folders by the matter number in the subject, whoever sent it. From your own inbox or the firm's shared docketing mailbox, as EML or PDF.</p>
+        </header>
+
+        <div class="cta">
+            <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+            <stripe-buy-button
+                buy-button-id="buy_btn_1TJgSVRuSKZAORtNCc5XjvFF"
+                publishable-key="pk_live_51TJeBURuSKZAORtNDq1LHzVpoXTW8vintdAn0pGvA5uo488Pqo7yJBjYeLDwfUP9SOKTmkicPPeudSqEQhWIHvnu00nvsv8X0u"
+            ></stripe-buy-button>
+            <p class="cta-subtext">Starting at $10/mo for 3 users. <a href="/pricing">See pricing</a></p>
+        </div>
+
+        <div class="screenshot-slot">
+            <img src="/assets/screenshots/screenshot-drag-to-folder.png" width="2880" height="1640" alt="FileMy.Email add-in inside Outlook, with three emails dragged onto a folder in its SharePoint folder tree" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        </div>
+
+        <section class="pain-section">
+            <h2>Why filing by sender breaks down in IP work</h2>
+            <p>Most email filing, and most of the rules people write, goes by who sent the email. Patent and trademark correspondence doesn't sort that way:</p>
+            <div class="pain-list">
+                <ul>
+                    <li>A foreign associate reports on dozens of your matters from one address, and so does a client's in-house IP team. A rule on the sender can only send all of it to one folder.</li>
+                    <li>Office actions, filing receipts and deadline reminders often land in a shared docketing mailbox, not in each attorney's inbox.</li>
+                    <li>Subjects carry the matter number beside long titles and official references, so file names built from the subject run long.</li>
+                    <li>Associates often sign their email with an S/MIME certificate. Microsoft 365 keeps a signed email's attachments inside its signature, one file named smime.p7m, so a tool that saves attachments one by one can save that file instead of the PDFs.</li>
+                </ul>
+            </div>
+            <p>FileMy.Email files by the matter number instead. A rule looks for the number in the subject, whoever sent the email, and files it to that matter's folder in SharePoint, in whatever folder structure your firm already keeps, such as <em>104+ &rsaquo; 104237 Fabrikam sensor patent</em>.</p>
+        </section>
+
+        <section class="why-section">
+            <h2>Why patent and IP firms use FileMy.Email</h2>
+            <div class="why-grid">
+                <div class="why-item">
+                    <h3>Rules on the matter number</h3>
+                    <p>Write a rule with the condition <em>Subject contains 104237</em> and pick the matter folder. It finds the number anywhere in the subject, ignoring case, so Re:, Fwd: and the associate's own reference around it don't get in the way. A matter known by two numbers, yours and the associate's, takes both in one condition.</p>
+                </div>
+                <div class="why-item">
+                    <h3>Stop here keeps sender folders out</h3>
+                    <p>Mark a matter rule <em>Stop here</em>, and an email it files goes no further: no rule below it, and no folder learned from the sender, files it as well. Filing that matter's mail to its folder by hand doesn't teach FileMy.Email to send everything from the associate there either.</p>
+                </div>
+                <div class="why-item">
+                    <h3>The shared docketing mailbox</h3>
+                    <p>Open an email in the firm's shared docketing mailbox, and your matter rules suggest its folder, ticked, as they do in your own inbox. File email saves it, and where you can edit the mailbox it's tagged <em>Filed by FileMy.Email</em>, so the rest of the docketing team can see it's done.</p>
+                </div>
+                <div class="why-item">
+                    <h3>Short, consistent file names</h3>
+                    <p>Build file names from tokens such as <code>{YYYY-MM-DD}</code>, <code>{SenderName}</code> and <code>{Subject}</code>, and add <code>:20</code> to any token to keep at most 20 characters of it. <code>{YYYY-MM-DD} - {SenderName} - {Subject:20}</code> keeps a busy matter folder readable.</p>
+                </div>
+                <div class="why-item">
+                    <h3>Signed mail, opened</h3>
+                    <p>When an associate signs an email with S/MIME, FileMy.Email opens the signature and saves the PDFs inside it as their own files, not one smime.p7m nobody can open. Encrypted email stays sealed: only the recipient's key opens it.</p>
+                </div>
+                <div class="why-item">
+                    <h3>EML or PDF for the record</h3>
+                    <p>Save each email as an .eml, which keeps the whole message and its headers, or as a PDF for review. SharePoint columns you've mapped, such as Matter or Client, fill in from the email's subject, sender, recipient or date received.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="workflow-section">
+            <h2>What this looks like in practice</h2>
+            <div class="workflow-step">
+                <h3>An office action reaches the docketing mailbox</h3>
+                <p>The docketing clerk opens it in the shared mailbox. The rule on 104237 has the matter folder ticked in the pane, and File email saves the email, with the PDF attached to it saved as its own file.</p>
+            </div>
+            <div class="workflow-step">
+                <h3>One associate, five matters, one week</h3>
+                <p>A European associate reports on five of your matters, all from the same address. Each subject carries its matter number, so each email is filed to its own matter folder.</p>
+            </div>
+            <div class="workflow-step">
+                <h3>An attorney's own inbox</h3>
+                <p>Auto-Archive runs the same matter rules on new mail in the attorney's own Inbox and files what they match, without anyone opening it. Mail no rule matches stays where it is. Auto-Archive doesn't cover the shared docketing mailbox.</p>
+            </div>
+            <div class="workflow-step">
+                <h3>A new matter</h3>
+                <p>File the first email to the new matter folder by hand. When no rule covers it, the pane offers one for emails like it: choose Edit first and make it a rule on the matter number. Or write the rule on the Rules tab.</p>
+            </div>
+            <div class="workflow-step">
+                <h3>Instructions going out</h3>
+                <p>Turn on Save on Send while you write to the associate and pick the matter folder. Once the email is sent, it's filed there, <a href="/use-cases/outlook-attachments-to-sharepoint">attachments included</a>.</p>
+            </div>
+        </section>
+
+        <p class="related">Not an IP practice? See <a href="/industries/legal">email filing for law firms</a>. How rules, Auto-Archive and Clean up work: <a href="/use-cases/automatic-email-filing">automatic email filing</a>. Comparing tools? See <a href="/compare/">email filing software for Outlook, compared</a>.</p>
+
+        <section class="faq-section">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-item">
+                <h3>Can FileMy.Email file email by matter number?</h3>
+                <p>Yes. Write a rule on the Rules tab with the condition Subject contains and the matter number, such as 104237, and pick the matter's SharePoint folder. The rule finds the number anywhere in the subject, ignoring case, whoever sent the email. Use the whole number: a short one such as 1042 is also found inside 104237.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Why not file by sender, the way most tools do?</h3>
+                <p>Because one foreign associate or client writes about many matters. FileMy.Email learns a folder for each outside address you file email from, so once you've filed one associate's mail to several matters, every one of those folders matches their next email, and Auto-Archive would file it to each. A matter-number rule marked Stop here files the email to its own matter only, and you can remove a learned folder on the Rules tab.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can our docketing team file from a shared mailbox?</h3>
+                <p>Yes. Open the email in the shared docketing mailbox and file it from the FileMy.Email pane: the email, its attachments or the whole thread. Your matter rules suggest the folder there too. Where you can edit that mailbox, the email is tagged Filed by FileMy.Email, so everyone who works in it can see it's been filed. Auto-Archive and Clean up cover only your own mailbox, and emails can't be dragged from a shared mailbox. It works in Outlook on the web, the new Outlook for Windows and classic Outlook for Windows (version 2304 or later). A Microsoft 365 admin approves one extra permission the first time anyone opens FileMy.Email on a message in a shared mailbox.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can it file digitally signed (S/MIME) email from foreign associates?</h3>
+                <p>Yes. Microsoft 365 keeps a signed email's attachments inside its signature, a single file named smime.p7m. When you save attachments as separate files, FileMy.Email opens the signature and saves the PDFs and other files inside it as their own files. It doesn't check the signature, because filing isn't a decision to trust it. Encrypted email is different: only the recipient's key opens it, so its attachments aren't saved as their own files. Outlook on the web won't run add-ins on some signed emails, so drag those from your own mailbox onto the pinned pane instead.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How do I keep file names short when subjects are long?</h3>
+                <p>Add a length to any token in your file-name template. <code>{Subject:20}</code> keeps at most 20 characters of the subject, ending in … when it's cut, so <code>{YYYY-MM-DD} - {SenderName} - {Subject:20}</code> gives short names that sort by date. The preview in Settings shows the result before you save it.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Does it connect to our docketing system or DMS?</h3>
+                <p>No. FileMy.Email files email into SharePoint and OneDrive folders. It doesn't connect to docketing software or to a document management system such as NetDocuments or Clio.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Are emails or attachments stored on your servers?</h3>
+                <p>No. Our service reads each message from Microsoft 365 with your firm's credentials and writes it straight into your SharePoint, holding the content in memory only while it's filed. Emails and attachments are never stored on our servers. The service runs on Microsoft Azure in the United States, and our <a href="/privacy">privacy policy</a> lists exactly what metadata it keeps.</p>
+            </div>
+            <div class="faq-item">
+                <h3>What does it cost?</h3>
+                <p>$10/month covers 3 users, such as an attorney, a paralegal and a docketing clerk. Additional users are $3/month each. It starts with a 7-day free trial, then bills monthly with no annual contract.</p>
+            </div>
+        </section>
+
+        <div class="cta">
+            <stripe-buy-button
+                buy-button-id="buy_btn_1TJgSVRuSKZAORtNCc5XjvFF"
+                publishable-key="pk_live_51TJeBURuSKZAORtNDq1LHzVpoXTW8vintdAn0pGvA5uo488Pqo7yJBjYeLDwfUP9SOKTmkicPPeudSqEQhWIHvnu00nvsv8X0u"
+            ></stripe-buy-button>
+            <p class="cta-subtext">Starting at $10/mo for 3 users. <a href="/pricing">See pricing</a> &middot; <a href="/setup">Setup guide</a></p>
+        </div>
+
+        <footer>
+            <nav class="footer-links" aria-label="Guides and comparisons">
+                <div><span>Use cases</span> <a href="/use-cases/save-outlook-email-to-sharepoint">Save Outlook email to SharePoint</a> &middot; <a href="/use-cases/outlook-attachments-to-sharepoint">Save Outlook attachments to SharePoint</a> &middot; <a href="/use-cases/automatic-email-filing">Automatic email filing</a> &middot; <a href="/use-cases/drag-and-drop-outlook-email-to-sharepoint">Drag and drop email to SharePoint</a></div>
+                <div><span>Industries</span> <a href="/industries/legal">Law firms</a> &middot; <a href="/industries/patent-and-ip-law">Patent and IP law firms</a> &middot; <a href="/industries/accounting">Accounting firms</a> &middot; <a href="/industries/property-management">Property management</a></div>
+                <div><span>Compare</span> <a href="/compare/">All comparisons</a> &middot; <a href="/compare/harmonie">vs Harmon.ie</a> &middot; <a href="/compare/colligo">vs Colligo</a> &middot; <a href="/compare/macroview">vs MacroView</a></div>
+            </nav>
+            <a href="/pricing">Pricing</a> &middot; <a href="/setup">Setup Guide</a> &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a> &middot; <a href="/about">About</a> &middot; <a href="#" onclick="revealEmail(event, this)">Contact Support</a> &middot; <a href="#" data-cookie-settings>Cookie settings</a><br><br>
+            &copy; 2026 FileMy.Email
+        </footer>
+    </div>
+
+    <script>
+        function revealEmail(e, el) {
+            e.preventDefault();
+            var u = 'support', d = 'filemy.email';
+            var addr = u + '@' + d;
+            el.href = 'mail' + 'to:' + addr;
+            el.textContent = addr;
+            el.onclick = null;
+            window.location.href = el.href;
+        }
+    </script>
+    <script src="/assets/cookie-banner.js" defer></script>
+    <script src="/assets/site-events.js" defer></script>
+</body>
+</html>
