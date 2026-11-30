@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Consent Mode defaults, before any tag: off in the EEA, UK and Switzerland until Accept, on elsewhere until Decline. The banner is /assets/cookie-banner.js. -->
+    <script>
+    window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+    gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+    gtag('set','ads_data_redaction',true);
+    try{var fmeConsent=localStorage.getItem('fme_consent');if(fmeConsent==='granted'||fmeConsent==='denied'){gtag('consent','update',{ad_storage:fmeConsent,ad_user_data:fmeConsent,ad_personalization:fmeConsent,analytics_storage:fmeConsent});}}catch(e){}
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WMH8P2QB');</script>
+    <!-- End Google Tag Manager -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automatic Email Filing Software for Outlook and SharePoint</title>
+    <meta name="description" content="Automatic email filing for Outlook: rules choose the SharePoint folder, Auto-Archive files new mail without you opening it, and Clean up files a backlog.">
+    <link rel="canonical" href="https://filemy.email/use-cases/automatic-email-filing">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://filemy.email/use-cases/automatic-email-filing">
+    <meta property="og:title" content="Automatic Email Filing Software for Outlook and SharePoint">
+    <meta property="og:description" content="File Outlook email to the right SharePoint folder without filing by hand: rules choose the folder, Auto-Archive files new mail, and Clean up clears a backlog.">
+    <meta property="og:image" content="https://filemy.email/assets/screenshots/feature-rule-builder.png">
+    <meta property="og:image:width" content="638">
+    <meta property="og:image:height" content="1622">
+    <meta property="og:image:alt" content="A FileMy.Email filing rule with two conditions and an exception, showing how many recent inbox emails it matches.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Automatic Email Filing Software for Outlook and SharePoint">
+    <meta name="twitter:description" content="Rules choose the SharePoint folder, Auto-Archive files new mail, and Clean up clears a backlog.">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "FileMy.Email",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Windows, Web",
+        "url": "https://filemy.email/use-cases/automatic-email-filing",
+        "description": "Outlook add-in that files email to SharePoint or OneDrive automatically: filing rules and learned folders choose the folder, Auto-Archive files new Inbox mail, Clean up files a backlog, and Save on Send files outgoing mail.",
+        "offers": {
+            "@type": "Offer",
+            "price": "10.00",
+            "priceCurrency": "USD",
+            "priceValidUntil": "2027-12-31",
+            "availability": "https://schema.org/InStock"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is automatic email filing?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Saving each email to the folder it belongs in without anyone dragging, downloading or uploading it. With FileMy.Email, rules you write and folders it learns decide where an Outlook email goes in SharePoint or OneDrive. Auto-Archive files new mail, Clean up files what's already in your Inbox, and Save on Send files what you send."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can Outlook file email to SharePoint automatically on its own?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Not directly. Outlook rules only move mail between folders in a mailbox, and SharePoint in Microsoft 365 can't receive email into a library. A Power Automate flow can save new mail to a library, but someone has to build it and keep it working. FileMy.Email files to SharePoint by your rules, with no flow to build."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I auto-forward emails from Outlook to a SharePoint document library?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Not in SharePoint in Microsoft 365, where a library has no email address. The closest built-in option is a Teams channel's email address, which keeps each email in that channel's files, if your admin has turned it on and allows automatic forwarding outside your organization. FileMy.Email needs no forwarding: Auto-Archive files the email from your Inbox to the folder your rules choose."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "When does Auto-Archive file an email?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "When it's on, Auto-Archive files new Inbox mail that one of your rules or learned folders matches, after it arrives and without you opening it. Turn it on to run always, or only while your Outlook automatic replies are on. Outlook doesn't need to be open."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Which emails does Auto-Archive leave alone?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Mail no rule matches stays in your Inbox. It also passes over out-of-office and other automatic replies, delivery and read reports, and replies to meeting invitations, though the invitations themselves are filed. An email already filed to a folder isn't filed there again, and shared and delegate mailboxes aren't covered."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I know what was filed automatically?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Each filed email gets the Outlook category Filed by FileMy.Email, and one that couldn't be filed is marked Not filed by FileMy.Email. The Activity tab lists what Auto-Archive and Save on Send filed, or couldn't, in the last 30 days, and can retry a failure."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can it file the emails already in my Inbox?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Clean up runs the rules you tick against your 200 most recent Inbox emails that aren't filed yet, shows where each one will go, and files them in one pass. A rule you've just written can also file the recent emails it matches as you save it."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does Auto-Archive read all my email?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It reads only what rules match on: the sender, the subject, the recipients, whether there are attachments, and what kind of message it is. An email no rule matches is read no further, and isn't copied or stored. One that matches is read in full only to file it: its content is held in memory while it's filed and never stored on our servers."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does it file email from shared mailboxes automatically?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Auto-Archive and Clean up cover only your own mailbox. You can still file an email from a shared or delegate mailbox by hand, from the FileMy.Email pane."
+                }
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://filemy.email/"},
+            {"@type": "ListItem", "position": 2, "name": "Automatic Email Filing", "item": "https://filemy.email/use-cases/automatic-email-filing"}
+        ]
+    }
+    </script>
+    <style>
+        body { line-height: 1.6; }
+        .container { padding: 0 24px; }
+        header { padding: 48px 0 0; text-align: center; }
+        h1 { font-size: 2rem; font-weight: 700; color: #1a1a1a; margin-bottom: 12px; }
+        .tagline { font-size: 1.15rem; color: #555; max-width: 620px; margin: 0 auto; }
+        .cta { text-align: center; padding: 32px 0; }
+        .cta-subtext { font-size: 0.85rem; color: #777; margin-top: 12px; }
+
+        .howto { padding: 32px 0; border-top: 1px solid #eee; }
+        .howto h2 { font-size: 1.4rem; color: #1a1a1a; margin-bottom: 12px; border: 0; }
+        .howto h3 { font-size: 1.05rem; font-weight: 600; color: #1a1a1a; margin: 24px 0 8px; }
+        .howto p { font-size: 1rem; color: #444; margin-bottom: 12px; }
+        .howto ol { margin: 0 0 12px 22px; color: #444; }
+        .howto ol li { margin-bottom: 8px; }
+        .howto ul { list-style: none; margin: 0; padding: 0; }
+        .howto ul li { padding: 12px 0; border-bottom: 1px solid #eee; font-size: 0.95rem; color: #555; }
+        .howto ul li:last-child { border-bottom: 0; }
+        .howto ul li strong { color: #1a1a1a; }
+
+        .feature-section { padding: 32px 0; border-top: 1px solid #eee; }
+        .feature-section h2 { font-size: 1.4rem; color: #1a1a1a; margin-bottom: 12px; border: 0; }
+        .feature-section p { font-size: 1rem; color: #444; margin-bottom: 12px; }
+        .feature-section ul { list-style: none; margin: 0 0 12px; padding: 0; }
+        .feature-section ul li { position: relative; padding-left: 20px; font-size: 0.95rem; color: #555; margin-bottom: 8px; }
+        .feature-section ul li::before { content: ""; position: absolute; left: 3px; top: 0.62em; width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, #1b6ec2, #0d7377); }
+        .feature-section ul li strong { color: #1a1a1a; }
+
+        .shot-row { display: grid; grid-template-columns: 230px 1fr; gap: 32px; align-items: start; }
+        .shot-row figure { margin: 0; }
+        .shot-row img { display: block; width: 100%; height: auto; border: 1px solid #e6e6e6; border-radius: 10px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+        .shot-row figcaption { font-size: 0.82rem; color: #888; margin-top: 8px; }
+
+        .skip-box { background: #f8fafb; border: 1px solid #e6e6e6; border-radius: 8px; padding: 18px 22px; margin: 20px 0 12px; }
+        .skip-box h3 { font-size: 1rem; font-weight: 600; color: #1a1a1a; margin-bottom: 8px; }
+        .skip-box ul { margin-bottom: 0; }
+
+        .related { font-size: 0.92rem; color: #555; padding: 24px 0 8px; border-top: 1px solid #eee; }
+
+        .faq-section { padding: 40px 0; border-top: 1px solid #eee; }
+        .faq-section h2 { font-size: 1.4rem; color: #1a1a1a; margin-bottom: 16px; border: 0; }
+        .faq-item { margin-bottom: 20px; }
+        .faq-item h3 { font-size: 0.98rem; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
+        .faq-item p { font-size: 0.92rem; color: #555; }
+
+        @media (max-width: 600px) {
+            .shot-row { grid-template-columns: 1fr; gap: 18px; }
+            .shot-row figure { max-width: 260px; margin: 0 auto; }
+            h1 { font-size: 1.6rem; }
+            .tagline { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WMH8P2QB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <div class="top-nav">
+        <a href="/" class="brand"><img src="/assets/favicon.png" alt="Logo"> FileMy.Email</a>
+        <nav>
+            <a href="/pricing">Pricing</a>
+            <a href="/setup">Setup</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Automatic Email Filing from Outlook to SharePoint</h1>
+            <p class="tagline">FileMy.Email files Outlook email to the right SharePoint folder without anyone filing it by hand. Your rules decide the folder, Auto-Archive files new mail after it arrives, and Clean up files a backlog in one pass.</p>
+        </header>
+
+        <div class="cta">
+            <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+            <stripe-buy-button
+                buy-button-id="buy_btn_1TJgSVRuSKZAORtNCc5XjvFF"
+                publishable-key="pk_live_51TJeBURuSKZAORtNDq1LHzVpoXTW8vintdAn0pGvA5uo488Pqo7yJBjYeLDwfUP9SOKTmkicPPeudSqEQhWIHvnu00nvsv8X0u"
+            ></stripe-buy-button>
+            <p class="cta-subtext">Starting at $10/mo for 3 users. <a href="/pricing">See pricing</a></p>
+        </div>
+
+        <section class="howto" id="how-to">
+            <h2>How to file Outlook email to SharePoint automatically</h2>
+            <p>FileMy.Email is an email filer that works inside Outlook. Rules you write, and folders it learns from how you file, say where each email belongs. Then it does the filing:</p>
+            <ol>
+                <li><a href="/setup">Install the add-in</a> and open its pane on any email.</li>
+                <li>Write a rule on the Rules tab, such as <em>Sender's domain is fabrikam.com</em>, and pick the SharePoint folder. Or file one email by hand and accept the rule the pane offers.</li>
+                <li>In Settings, turn on <strong>Auto-Archive</strong>, either always or only while your Outlook automatic replies are on. New mail your rules match then files itself.</li>
+                <li>Run <strong>Clean up</strong> once to file the matching emails already in your Inbox.</li>
+            </ol>
+            <p>Each email is saved as an .eml or a PDF, its attachments can be saved as separate files beside it, and SharePoint columns you've mapped fill in from the email.</p>
+
+            <h3>What Microsoft 365 can do on its own</h3>
+            <p>Outlook and SharePoint have no built-in way to file email into a SharePoint folder by rule. These are the closest options, and where each one stops:</p>
+            <ul>
+                <li><strong>Outlook rules.</strong> A rule runs on new mail as it arrives and can move, copy, forward or categorize it. Every folder a rule can move mail to is a folder in a mailbox, though. No rule action saves an email to a SharePoint library or to OneDrive.</li>
+                <li><strong>Incoming email to a library.</strong> SharePoint Server, the version companies run on their own servers, can give a document library its own email address. SharePoint in Microsoft 365 has no such setting, so its libraries can't receive email.</li>
+                <li><strong>A Teams channel's email address.</strong> If your admin has turned it on, each Teams channel has an email address. Mail sent there appears as a post in the channel, and a copy is kept in the channel's files in SharePoint. Everything sent to the address lands in that one channel. An email with more than 20 attachments, or one over 10 MB, doesn't go through. The address is outside your organization, and Microsoft 365 often blocks automatic forwarding to outside addresses until an admin allows it.</li>
+                <li><strong>Power Automate.</strong> A flow can watch a mailbox and save each new email, or its attachments, to a SharePoint library. Someone has to build the flow and keep it working, and each flow watches one mailbox. Sending each client's mail to that client's folder is logic built into the flow, so changing where mail goes means editing the flow.</li>
+            </ul>
+        </section>
+
+        <section class="feature-section" id="rules">
+            <h2>Rules decide the folder</h2>
+            <div class="shot-row">
+                <figure>
+                    <img src="/assets/screenshots/feature-rule-builder.png" width="638" height="1622" alt="The Rules tab's New rule: Sender's domain is fabrikam.com and Has attachments, under All of these, unless the subject contains Newsletter or Webinar. Each condition has a tick or a cross for the open email, which matches, and the rule matches 4 recent inbox emails not yet filed, with Also file the 4 that match now ticked." loading="lazy" decoding="async">
+                    <figcaption>A rule with two conditions and an exception, tested on the open email and the Inbox before it's saved.</figcaption>
+                </figure>
+                <div>
+                    <p>A rule names a SharePoint folder, or one in your OneDrive, and the emails that belong there.</p>
+                    <ul>
+                        <li><strong>Conditions:</strong> the sender's address or domain, words in the subject, who the email was sent to, and whether it has attachments. Give a condition several values, and any one of them matches.</li>
+                        <li><strong>All or Any:</strong> make an email meet every condition, or just one.</li>
+                        <li><strong>Exceptions:</strong> under <em>Unless</em>, leave out the emails you don't want, such as newsletters from the same domain.</li>
+                        <li><strong>Tested before you save:</strong> a tick or a cross shows which conditions the open email meets, and the rule counts how many of your recent unfiled Inbox emails it matches. You can file those straight away.</li>
+                        <li><strong>In order:</strong> put your rules in the order they run, and mark one <em>Stop here</em> so the rules below it leave its emails alone.</li>
+                    </ul>
+                    <p>An email that several rules match is filed to each of their folders.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-section" id="learned">
+            <h2>It learns the folders you use</h2>
+            <div class="shot-row">
+                <figure>
+                    <img src="/assets/screenshots/feature-rule-offer.png" width="638" height="822" alt="After an email is filed, the pane asks: File emails like this to Fabrikam Inc/2026-031 Supplier MSA from now on? From dana@fabrikam.com is ticked, and the rule matches 4 recent inbox emails not yet filed, with Create rule, Edit first and Not now." loading="lazy" decoding="async">
+                    <figcaption>After you file an email by hand, the pane offers a rule for emails like it.</figcaption>
+                </figure>
+                <div>
+                    <p>You don't have to write every rule. File an email from someone by hand, and FileMy.Email remembers that folder for their address. Their next email arrives with the folder suggested and ticked in the pane, and Auto-Archive and Clean up file to it too.</p>
+                    <ul>
+                        <li>A learned folder matches only the address it learned from, never everyone at that domain. To cover a whole company, write a rule on its domain.</li>
+                        <li>Learned folders don't apply to email from your own colleagues, so internal mail isn't filed by accident. A rule you write still can file it.</li>
+                        <li>File an email by hand that no rule of yours covers, and the pane asks whether emails like it should go there from now on. Tick what makes them alike and press <strong>Create rule</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-section" id="auto-archive">
+            <h2>Auto-Archive: new mail files itself</h2>
+            <p>Turn on Auto-Archive in the pane's Settings, and new mail that arrives in your Inbox is checked against your rules and learned folders. An email that matches is filed to every matching folder, without you opening it. It runs on our service, so Outlook doesn't need to be open.</p>
+            <ul>
+                <li><strong>Always, or while you're away.</strong> Run it all the time, or only while your Outlook automatic replies are on, for a vacation.</li>
+                <li><strong>Filed your way.</strong> It uses your settings: .eml or PDF, attachments as separate files or not, and, if you choose, moving the email to an Outlook folder once it's filed.</li>
+                <li><strong>Easy to check.</strong> Each email it files gets the Outlook category <em>Filed by FileMy.Email</em>. One it couldn't file is marked <em>Not filed by FileMy.Email</em> and listed on the Activity tab, where you can retry it.</li>
+            </ul>
+            <div class="skip-box">
+                <h3>What Auto-Archive leaves alone</h3>
+                <ul>
+                    <li>Mail no rule matches, which stays in your Inbox.</li>
+                    <li>Out-of-office and other automatic replies, delivery and read reports, and replies to meeting invitations. The invitations themselves are filed.</li>
+                    <li>An email already filed to a folder, which isn't filed there twice.</li>
+                    <li>Shared and delegate mailboxes. Auto-Archive covers your own mailbox.</li>
+                </ul>
+            </div>
+            <p>It reads only what rules match on, such as the sender and subject. An email no rule matches is read no further, and isn't copied or stored.</p>
+        </section>
+
+        <section class="feature-section" id="clean-up">
+            <h2>Clean up: file a backlog in one pass</h2>
+            <p>Auto-Archive files new mail. For the emails already sitting in your Inbox, open the Clean up tab, tick the rules to run, and scan. Clean up reads your 200 most recent Inbox emails that aren't filed yet, shows how many each rule matches and where they'll go, and files them all when you press File.</p>
+            <ul>
+                <li>Emails already filed to a folder are counted and skipped.</li>
+                <li>Automatic replies and reports are left out, as they are in Auto-Archive.</li>
+                <li>Run it after writing a new rule, or when you're back from time off without Auto-Archive on.</li>
+            </ul>
+        </section>
+
+        <section class="feature-section" id="save-on-send">
+            <h2>Save on Send: outgoing mail too</h2>
+            <p>Filing the mail you receive is half of it. Turn on Save on Send while you write an email, and the pane suggests the folders your rules and learned folders match for its recipients. Pick one or more, send, and once it's sent the email is filed there, <a href="/use-cases/outlook-attachments-to-sharepoint">attachments included</a>.</p>
+        </section>
+
+        <p class="related">By industry: <a href="/industries/legal">email filing for law firms</a>, <a href="/industries/accounting">for accounting firms</a> and <a href="/industries/property-management">for property management</a>. Filing one email at a time? See <a href="/use-cases/save-outlook-email-to-sharepoint">how to save Outlook email to SharePoint</a>. Comparing tools? See <a href="/compare/">email filing software for Outlook, compared</a>.</p>
+
+        <section class="faq-section">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-item">
+                <h3>What is automatic email filing?</h3>
+                <p>Saving each email to the folder it belongs in without anyone dragging, downloading or uploading it. With FileMy.Email, rules you write and folders it learns decide where an Outlook email goes in SharePoint or OneDrive. Auto-Archive files new mail, Clean up files what's already in your Inbox, and Save on Send files what you send.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can Outlook file email to SharePoint automatically on its own?</h3>
+                <p>Not directly. Outlook rules only move mail between folders in a mailbox, and SharePoint in Microsoft 365 can't receive email into a library. A Power Automate flow can save new mail to a library, but someone has to build it and keep it working. FileMy.Email files to SharePoint by your rules, with no flow to build.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can I auto-forward emails from Outlook to a SharePoint document library?</h3>
+                <p>Not in SharePoint in Microsoft 365, where a library has no email address. The closest built-in option is a Teams channel's email address, which keeps each email in that channel's files, if your admin has turned it on and allows automatic forwarding outside your organization. FileMy.Email needs no forwarding: Auto-Archive files the email from your Inbox to the folder your rules choose.</p>
+            </div>
+            <div class="faq-item">
+                <h3>When does Auto-Archive file an email?</h3>
+                <p>When it's on, Auto-Archive files new Inbox mail that one of your rules or learned folders matches, after it arrives and without you opening it. Turn it on to run always, or only while your Outlook automatic replies are on. Outlook doesn't need to be open.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Which emails does Auto-Archive leave alone?</h3>
+                <p>Mail no rule matches stays in your Inbox. It also passes over out-of-office and other automatic replies, delivery and read reports, and replies to meeting invitations, though the invitations themselves are filed. An email already filed to a folder isn't filed there again, and shared and delegate mailboxes aren't covered.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How do I know what was filed automatically?</h3>
+                <p>Each filed email gets the Outlook category Filed by FileMy.Email, and one that couldn't be filed is marked Not filed by FileMy.Email. The Activity tab lists what Auto-Archive and Save on Send filed, or couldn't, in the last 30 days, and can retry a failure.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can it file the emails already in my Inbox?</h3>
+                <p>Yes. Clean up runs the rules you tick against your 200 most recent Inbox emails that aren't filed yet, shows where each one will go, and files them in one pass. A rule you've just written can also file the recent emails it matches as you save it.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Does Auto-Archive read all my email?</h3>
+                <p>It reads only what rules match on: the sender, the subject, the recipients, whether there are attachments, and what kind of message it is. An email no rule matches is read no further, and isn't copied or stored. One that matches is read in full only to file it: its content is held in memory while it's filed and never stored on our servers.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Does it file email from shared mailboxes automatically?</h3>
+                <p>No. Auto-Archive and Clean up cover only your own mailbox. You can still file an email from a shared or delegate mailbox by hand, from the FileMy.Email pane.</p>
+            </div>
+        </section>
+
+        <div class="cta">
+            <stripe-buy-button
+                buy-button-id="buy_btn_1TJgSVRuSKZAORtNCc5XjvFF"
+                publishable-key="pk_live_51TJeBURuSKZAORtNDq1LHzVpoXTW8vintdAn0pGvA5uo488Pqo7yJBjYeLDwfUP9SOKTmkicPPeudSqEQhWIHvnu00nvsv8X0u"
+            ></stripe-buy-button>
+            <p class="cta-subtext">Starting at $10/mo for 3 users. <a href="/pricing">See pricing</a> &middot; <a href="/setup">Setup guide</a></p>
+        </div>
+
+        <footer>
+            <nav class="footer-links" aria-label="Guides and comparisons">
+                <div><span>Use cases</span> <a href="/use-cases/save-outlook-email-to-sharepoint">Save Outlook email to SharePoint</a> &middot; <a href="/use-cases/outlook-attachments-to-sharepoint">Save Outlook attachments to SharePoint</a> &middot; <a href="/use-cases/automatic-email-filing">Automatic email filing</a></div>
+                <div><span>Industries</span> <a href="/industries/legal">Law firms</a> &middot; <a href="/industries/accounting">Accounting firms</a> &middot; <a href="/industries/property-management">Property management</a></div>
+                <div><span>Compare</span> <a href="/compare/">All comparisons</a> &middot; <a href="/compare/harmonie">vs Harmon.ie</a> &middot; <a href="/compare/colligo">vs Colligo</a> &middot; <a href="/compare/macroview">vs MacroView</a></div>
+            </nav>
+            <a href="/pricing">Pricing</a> &middot; <a href="/setup">Setup Guide</a> &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a> &middot; <a href="#" onclick="revealEmail(event, this)">Contact Support</a> &middot; <a href="#" data-cookie-settings>Cookie settings</a><br><br>
+            &copy; 2026 FileMy.Email
+        </footer>
+    </div>
+
+    <script>
+        function revealEmail(e, el) {
+            e.preventDefault();
+            var u = 'support', d = 'filemy.email';
+            var addr = u + '@' + d;
+            el.href = 'mail' + 'to:' + addr;
+            el.textContent = addr;
+            el.onclick = null;
+            window.location.href = el.href;
+        }
+    </script>
+    <script src="/assets/cookie-banner.js" defer></script>
+    <script src="/assets/site-events.js" defer></script>
+</body>
+</html>
