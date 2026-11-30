@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Consent Mode defaults, before any tag: off in the EEA, UK and Switzerland until Accept, on elsewhere until Decline. The banner is /assets/cookie-banner.js. -->
+    <script>
+    window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+    gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+    gtag('set','ads_data_redaction',true);
+    try{var fmeConsent=localStorage.getItem('fme_consent');if(fmeConsent==='granted'||fmeConsent==='denied'){gtag('consent','update',{ad_storage:fmeConsent,ad_user_data:fmeConsent,ad_personalization:fmeConsent,analytics_storage:fmeConsent});}}catch(e){}
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WMH8P2QB');</script>
+    <!-- End Google Tag Manager -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Drag and Drop Outlook Email to SharePoint</title>
+    <meta name="description" content="Drag and drop Outlook email to SharePoint: select one or several emails and drop them on any SharePoint folder in the FileMy.Email pane to file them there.">
+    <link rel="canonical" href="https://filemy.email/use-cases/drag-and-drop-outlook-email-to-sharepoint">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://filemy.email/use-cases/drag-and-drop-outlook-email-to-sharepoint">
+    <meta property="og:title" content="How to Drag and Drop Outlook Email to SharePoint">
+    <meta property="og:description" content="Select several emails in Outlook and drop them on any SharePoint folder in the FileMy.Email pane, in classic Outlook, the new Outlook or Outlook on the web.">
+    <meta property="og:image" content="https://filemy.email/assets/screenshots/screenshot-drag-to-folder.png">
+    <meta property="og:image:width" content="2880">
+    <meta property="og:image:height" content="1640">
+    <meta property="og:image:alt" content="Three emails selected in Outlook being dragged onto a folder in the FileMy.Email pane's SharePoint folder tree.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Drag and Drop Outlook Email to SharePoint">
+    <meta name="twitter:description" content="Select several emails in Outlook and drop them on any SharePoint folder in the FileMy.Email pane.">
+    <meta name="twitter:image" content="https://filemy.email/assets/screenshots/screenshot-drag-to-folder.png">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "FileMy.Email",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Windows, Web",
+        "url": "https://filemy.email/use-cases/drag-and-drop-outlook-email-to-sharepoint",
+        "image": "https://filemy.email/assets/screenshots/screenshot-drag-to-folder.png",
+        "description": "Outlook add-in that files email to SharePoint or OneDrive by drag and drop: select one or several emails in classic Outlook, the new Outlook or Outlook on the web, and drop them on a folder in its SharePoint folder tree.",
+        "offers": {
+            "@type": "Offer",
+            "price": "10.00",
+            "priceCurrency": "USD",
+            "priceValidUntil": "2027-12-31",
+            "availability": "https://schema.org/InStock"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Can I drag and drop email from Outlook to SharePoint?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Not straight into SharePoint with Outlook alone. Classic Outlook can drag an email into a folder on your computer, and if that folder is a SharePoint library synced with the OneDrive app, OneDrive uploads it as a .msg file. With the FileMy.Email add-in, you drag emails onto a SharePoint folder in its pane, in classic Outlook, the new Outlook or Outlook on the web, and each one is filed there."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I save a batch of emails from Outlook to SharePoint?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Pin the FileMy.Email pane, select up to 50 emails, and drag them onto a SharePoint folder in the pane. Each one is filed there as an .eml file or a PDF. For a batch your rules can describe, such as everything from one client, Clean up files the matching emails among your 200 most recent unfiled Inbox emails in one pass."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does dragging copy or move the email to SharePoint?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It copies it. The email stays in Outlook, and a copy is saved in SharePoint. To clear it out of your Inbox as well, tick Move email to Outlook folder after saving, and each email moves to the Outlook folder you choose once it's filed."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Which versions of Outlook can drag emails to SharePoint with FileMy.Email?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Classic Outlook for Windows, the new Outlook for Windows and Outlook on the web, one email or several at once. Pin the pane first, because Outlook closes an unpinned pane when you select another email."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What file format are dragged emails saved in?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "An .eml file or a PDF, whichever you choose on the pane, in every version of Outlook. Classic Outlook drags an email as a .msg file, but FileMy.Email files the email from your mailbox, not from that file. It doesn't save .msg files."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Do dragged emails keep their sender, date and subject in SharePoint?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. An .eml file keeps the whole email, headers included, and SharePoint columns you've mapped to the email's subject, sender, recipient or received date fill in for each email, so the library can be sorted and filtered by them. An email dragged from classic Outlook into a synced folder leaves those columns empty."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I drag emails from a shared mailbox?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Dragging files emails from your own mailbox. To file an email from a shared or delegate mailbox, open it and press File email in the pane."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I drag an email onto a folder deep inside a SharePoint site?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Hold the drag over a closed folder in the pane's folder tree for a second and it opens, the way Windows Explorer does, so you can work down to the folder without letting go. The folders you use often are also listed under Recent."
+                }
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://filemy.email/"},
+            {"@type": "ListItem", "position": 2, "name": "Drag and Drop Outlook Email to SharePoint", "item": "https://filemy.email/use-cases/drag-and-drop-outlook-email-to-sharepoint"}
+        ]
+    }
+    </script>
+    <style>
+        body { line-height: 1.6; }
+        .container { padding: 0 24px; }
+        header { padding: 48px 0 0; text-align: center; }
+        h1 { font-size: 2rem; font-weight: 700; color: #1a1a1a; margin-bottom: 12px; }
+        .tagline { font-size: 1.15rem; color: #555; max-width: 620px; margin: 0 auto; }
+        .cta { text-align: center; padding: 32px 0; }
+        .cta-subtext { font-size: 0.85rem; color: #777; margin-top: 12px; }
+
+        .screenshot-slot { margin: 0 auto 32px; text-align: center; }
+        .screenshot-slot img { max-width: 100%; height: auto; border: 1px solid #e6e6e6; border-radius: 8px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+        .screenshot-caption { font-size: 0.85rem; color: #888; margin-top: 8px; }
+
+        .howto { padding: 32px 0; border-top: 1px solid #eee; }
+        .howto h2 { font-size: 1.4rem; color: #1a1a1a; margin-bottom: 12px; border: 0; }
+        .howto h3 { font-size: 1.05rem; font-weight: 600; color: #1a1a1a; margin: 24px 0 8px; }
+        .howto p { font-size: 1rem; color: #444; margin-bottom: 12px; }
+        .howto ol { margin: 0 0 12px 22px; color: #444; }
+        .howto ol li { margin-bottom: 8px; }
+        .howto ul { list-style: none; margin: 0 0 12px; padding: 0; }
+        .howto ul li { padding: 12px 0; border-bottom: 1px solid #eee; font-size: 0.95rem; color: #555; }
+        .howto ul li:last-child { border-bottom: 0; }
+        .howto ul li strong { color: #1a1a1a; }
+
+        .feature-section { padding: 32px 0; border-top: 1px solid #eee; }
+        .feature-section h2 { font-size: 1.4rem; color: #1a1a1a; margin-bottom: 12px; border: 0; }
+        .feature-section p { font-size: 1rem; color: #444; margin-bottom: 12px; }
+        .feature-section ul { list-style: none; margin: 0 0 12px; padding: 0; }
+        .feature-section ul li { position: relative; padding-left: 20px; font-size: 0.95rem; color: #555; margin-bottom: 8px; }
+        .feature-section ul li::before { content: ""; position: absolute; left: 3px; top: 0.62em; width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, #1b6ec2, #0d7377); }
+        .feature-section ul li strong { color: #1a1a1a; }
+
+        .client-table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 0.92rem; }
+        .client-table th, .client-table td { padding: 10px 12px; border-bottom: 1px solid #eee; text-align: left; vertical-align: top; color: #444; }
+        .client-table thead th { font-weight: 600; color: #1a1a1a; border-bottom: 2px solid #e0e0e0; }
+        .client-table tbody th { font-weight: 600; color: #1a1a1a; }
+        .table-note { font-size: 0.92rem; color: #555; }
+
+        .skip-box { background: #f8fafb; border: 1px solid #e6e6e6; border-radius: 8px; padding: 18px 22px; margin: 20px 0 12px; }
+        .skip-box h3 { font-size: 1rem; font-weight: 600; color: #1a1a1a; margin-bottom: 8px; }
+        .skip-box ul { margin-bottom: 0; }
+
+        .related { font-size: 0.92rem; color: #555; padding: 24px 0 8px; border-top: 1px solid #eee; }
+
+        .faq-section { padding: 40px 0; border-top: 1px solid #eee; }
+        .faq-section h2 { font-size: 1.4rem; color: #1a1a1a; margin-bottom: 16px; border: 0; }
+        .faq-item { margin-bottom: 20px; }
+        .faq-item h3 { font-size: 0.98rem; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
+        .faq-item p { font-size: 0.92rem; color: #555; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.6rem; }
+            .tagline { font-size: 1rem; }
+            .client-table th, .client-table td { padding: 8px 6px; }
+        }
+    </style>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WMH8P2QB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <div class="top-nav">
+        <a href="/" class="brand"><img src="/assets/favicon.png" alt="Logo"> FileMy.Email</a>
+        <nav>
+            <a href="/pricing">Pricing</a>
+            <a href="/setup">Setup</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Drag and Drop Email from Outlook to SharePoint</h1>
+            <p class="tagline">Pin the FileMy.Email pane, select one or more emails, and drag them onto any SharePoint folder in it. They're filed there as soon as you let go, in classic Outlook, the new Outlook and Outlook on the web. Without an add-in, an email dragged out of Outlook only reaches a folder on your computer.</p>
+        </header>
+
+        <div class="cta">
+            <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+            <stripe-buy-button
+                buy-button-id="buy_btn_1TJgSVRuSKZAORtNCc5XjvFF"
+                publishable-key="pk_live_51TJeBURuSKZAORtNDq1LHzVpoXTW8vintdAn0pGvA5uo488Pqo7yJBjYeLDwfUP9SOKTmkicPPeudSqEQhWIHvnu00nvsv8X0u"
+            ></stripe-buy-button>
+            <p class="cta-subtext">Starting at $10/mo for 3 users. <a href="/pricing">See pricing</a></p>
+        </div>
+
+        <div class="screenshot-slot">
+            <img src="/assets/screenshots/screenshot-drag-to-folder.png" width="2880" height="1640" alt="Outlook on the web with three emails selected and dragged onto the 2026-031 Supplier MSA folder in the FileMy.Email pane's SharePoint folder tree, which reads: Let go to file these emails to Client Matters &rsaquo; 2026-031 Supplier MSA." loading="lazy" decoding="async" onerror="this.style.display='none'">
+            <p class="screenshot-caption">Three emails dragged from Outlook onto a matter folder in the pane's SharePoint folder tree.</p>
+        </div>
+
+        <section class="howto" id="how-to">
+            <h2>How to drag emails from Outlook to SharePoint</h2>
+            <ol>
+                <li><a href="/setup">Install the add-in</a> and open its pane on any email.</li>
+                <li>Pin the pane with the pin at its top, so it stays open while you select other emails. Outlook closes an unpinned pane when the selection changes, and a drop under way fails with it.</li>
+                <li>Select the emails in your message list: one, or several with Ctrl or Shift.</li>
+                <li>Drag them onto a folder in the pane. The folder lights up, and the pane says <em>Let go to file these emails to</em> that folder. Let go, and they're filed.</li>
+            </ol>
+            <p>Each email is saved as an .eml file or a PDF, whichever is chosen on the pane, and its attachments can be saved as separate files beside it. A list then shows each email as filed, with a link to open it in SharePoint.</p>
+
+            <h3>Dragging emails without an add-in</h3>
+            <p>Outlook can drag an email out only to a folder on your computer, and how far that gets you depends on which Outlook you use:</p>
+            <ul>
+                <li><strong>Classic Outlook for Windows.</strong> Drag an email into a folder in File Explorer, and it's saved there as a .msg file named after its subject. Drop it into a SharePoint library you've synced with the OneDrive app, and OneDrive uploads it.</li>
+                <li><strong>The new Outlook for Windows.</strong> An email dragged to File Explorer is saved as an .eml file, not a .msg, and people report that it doesn't always work. <em>Save as</em> on the message's menu is the dependable way to get the file.</li>
+                <li><strong>Outlook on the web.</strong> An email can't be dragged out of the browser onto your computer. <em>Download</em> saves it as a file, which you then upload to the library in SharePoint.</li>
+            </ul>
+            <p>Even in classic Outlook, that leaves work undone:</p>
+            <ul>
+                <li><strong>Everyone sets it up.</strong> Each person who files syncs the library on their own computer, then finds the folder in File Explorer for every drag.</li>
+                <li><strong>The columns stay empty.</strong> The sender, date and subject are inside the .msg file, not in library columns you can sort or filter by.</li>
+                <li><strong>Outlook doesn't show it.</strong> Nothing marks the email as saved, so you and your colleagues can't tell from Outlook whether it's been filed.</li>
+            </ul>
+            <p>For the other ways to get an email into SharePoint without an add-in, see <a href="/use-cases/save-outlook-email-to-sharepoint#without-an-add-in">how to save Outlook email to SharePoint</a>.</p>
+        </section>
+
+        <section class="feature-section" id="drop-targets">
+            <h2>Drop on a folder, or build a list</h2>
+            <p>On the pane's File tab, where you let go decides what happens:</p>
+            <ul>
+                <li><strong>Any folder in the folder tree.</strong> The tree shows your SharePoint sites, their libraries and folders, and your OneDrive. Hold a drag over a closed folder for a second and it opens, so you can reach a deep folder without letting go. Drop on a site with one library to file at the top of that library.</li>
+                <li><strong>A Recent folder.</strong> The folders you file to most are listed above the tree, with the ones you've starred at the top.</li>
+                <li><strong>A suggested folder.</strong> The folders suggested for the email you have open, from your rules, the folders it has learned and SharePoint matches, take drops too.</li>
+                <li><strong>Anywhere else on the pane.</strong> The emails are listed in place of the open email, up to 50 at a time. Drop more to add them, remove any you don't want, choose the folder, and press <strong>File email</strong>. With <strong>+ Add another folder</strong>, the whole list goes to folders in several sites at once.</li>
+            </ul>
+            <p>The pane takes drops with an email open, with none open, and with several selected.</p>
+        </section>
+
+        <section class="feature-section" id="filed">
+            <h2>Filed the same way as one email at a time</h2>
+            <p>A dragged email isn't uploaded as the file Outlook hands over. FileMy.Email reads only the email's ID from that file, finds the email in your mailbox, and files it from there, as it does an email you have open:</p>
+            <ul>
+                <li><strong>.eml or PDF, in every Outlook.</strong> Classic Outlook drags a .msg file, but what lands in SharePoint is still an .eml file or a PDF, as you choose.</li>
+                <li><strong>Named by your template,</strong> not just after the subject.</li>
+                <li><strong>Attachments as separate files</strong> beside the email, if you tick it. See <a href="/use-cases/outlook-attachments-to-sharepoint">saving Outlook attachments to SharePoint</a>.</li>
+                <li><strong>Columns filled in.</strong> SharePoint columns you've mapped to the email's subject, sender, recipient or received date fill in for each email.</li>
+                <li><strong>Marked in Outlook.</strong> Each filed email gets the Outlook category <em>Filed by FileMy.Email</em>. An email already saved to that folder is shown as <em>Already saved</em> instead of being saved twice.</li>
+                <li><strong>Moved, if you like.</strong> Tick <em>Move email to Outlook folder after saving</em>, and each email moves to that Outlook folder once it's filed.</li>
+                <li><strong>Remembered.</strong> FileMy.Email learns the folder for an outside sender's address, so their next email arrives with it suggested.</li>
+            </ul>
+        </section>
+
+        <section class="feature-section" id="outlook-versions">
+            <h2>Classic Outlook, the new Outlook and Outlook on the web</h2>
+            <p>Dragging onto the pane works in all three, one email or several at a time. Each one hands the pane the email in its own way, and FileMy.Email files it the same way from each.</p>
+            <table class="client-table">
+                <thead>
+                    <tr><th scope="col">Outlook</th><th scope="col">One email</th><th scope="col">Several at once</th><th scope="col">Outlook drops it as</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Classic Outlook for Windows</th><td>Yes</td><td>Yes</td><td>.msg</td></tr>
+                    <tr><th scope="row">New Outlook for Windows</th><td>Yes</td><td>Yes</td><td>.eml</td></tr>
+                    <tr><th scope="row">Outlook on the web</th><td>Yes</td><td>Yes</td><td>.eml</td></tr>
+                </tbody>
+            </table>
+            <p class="table-note">In all three, what's saved to SharePoint is an .eml file or a PDF, and the pane needs pinning first. In the new Outlook and Outlook on the web, a pinned pane stays open with several emails selected from version 1.7.0.0 of the add-in, which Microsoft Marketplace published on November 16, 2026. Installs from the store update on their own.</p>
+            <div class="skip-box">
+                <h3>Good to know</h3>
+                <ul>
+                    <li><strong>Your own mailbox.</strong> Dragging files emails from your own mailbox. For a shared or delegate mailbox, open each email and press File email.</li>
+                    <li><strong>Emails only.</strong> An attachment dragged from an email onto the pane isn't added, and the pane says so.</li>
+                    <li><strong>Up to 50 at a time.</strong> A bigger drop lists the first 50 and says how many weren't added.</li>
+                    <li><strong>Conversations.</strong> A collapsed conversation dragged as one row can bring just one of its emails. The list shows exactly what was dropped, so check it before you file.</li>
+                    <li><strong>One drop at a time.</strong> While emails are filing, wait for them to finish before you drop more.</li>
+                </ul>
+            </div>
+        </section>
+
+        <p class="related">Filing without dragging at all? See <a href="/use-cases/automatic-email-filing">automatic email filing</a>, where rules, Auto-Archive and Clean up do it. One email at a time? See <a href="/use-cases/save-outlook-email-to-sharepoint">how to save Outlook email to SharePoint</a>. Comparing tools? See <a href="/compare/">email filing software for Outlook, compared</a>.</p>
+
+        <section class="faq-section">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-item">
+                <h3>Can I drag and drop email from Outlook to SharePoint?</h3>
+                <p>Not straight into SharePoint with Outlook alone. Classic Outlook can drag an email into a folder on your computer, and if that folder is a SharePoint library synced with the OneDrive app, OneDrive uploads it as a .msg file. With the FileMy.Email add-in, you drag emails onto a SharePoint folder in its pane, in classic Outlook, the new Outlook or Outlook on the web, and each one is filed there.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How do I save a batch of emails from Outlook to SharePoint?</h3>
+                <p>Pin the FileMy.Email pane, select up to 50 emails, and drag them onto a SharePoint folder in the pane. Each one is filed there as an .eml file or a PDF. For a batch your rules can describe, such as everything from one client, Clean up files the matching emails among your 200 most recent unfiled Inbox emails in one pass.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Does dragging copy or move the email to SharePoint?</h3>
+                <p>It copies it. The email stays in Outlook, and a copy is saved in SharePoint. To clear it out of your Inbox as well, tick Move email to Outlook folder after saving, and each email moves to the Outlook folder you choose once it's filed.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Which versions of Outlook can drag emails to SharePoint with FileMy.Email?</h3>
+                <p>Classic Outlook for Windows, the new Outlook for Windows and Outlook on the web, one email or several at once. Pin the pane first, because Outlook closes an unpinned pane when you select another email.</p>
+            </div>
+            <div class="faq-item">
+                <h3>What file format are dragged emails saved in?</h3>
+                <p>An .eml file or a PDF, whichever you choose on the pane, in every version of Outlook. Classic Outlook drags an email as a .msg file, but FileMy.Email files the email from your mailbox, not from that file. It doesn't save .msg files.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Do dragged emails keep their sender, date and subject in SharePoint?</h3>
+                <p>Yes. An .eml file keeps the whole email, headers included, and SharePoint columns you've mapped to the email's subject, sender, recipient or received date fill in for each email, so the library can be sorted and filtered by them. An email dragged from classic Outlook into a synced folder leaves those columns empty.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can I drag emails from a shared mailbox?</h3>
+                <p>No. Dragging files emails from your own mailbox. To file an email from a shared or delegate mailbox, open it and press File email in the pane.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can I drag an email onto a folder deep inside a SharePoint site?</h3>
+                <p>Yes. Hold the drag over a closed folder in the pane's folder tree for a second and it opens, the way Windows Explorer does, so you can work down to the folder without letting go. The folders you use often are also listed under Recent.</p>
+            </div>
+        </section>
+
+        <div class="cta">
+            <stripe-buy-button
+                buy-button-id="buy_btn_1TJgSVRuSKZAORtNCc5XjvFF"
+                publishable-key="pk_live_51TJeBURuSKZAORtNDq1LHzVpoXTW8vintdAn0pGvA5uo488Pqo7yJBjYeLDwfUP9SOKTmkicPPeudSqEQhWIHvnu00nvsv8X0u"
+            ></stripe-buy-button>
+            <p class="cta-subtext">Starting at $10/mo for 3 users. <a href="/pricing">See pricing</a> &middot; <a href="/setup">Setup guide</a></p>
+        </div>
+
+        <footer>
+            <nav class="footer-links" aria-label="Guides and comparisons">
+                <div><span>Use cases</span> <a href="/use-cases/save-outlook-email-to-sharepoint">Save Outlook email to SharePoint</a> &middot; <a href="/use-cases/outlook-attachments-to-sharepoint">Save Outlook attachments to SharePoint</a> &middot; <a href="/use-cases/automatic-email-filing">Automatic email filing</a> &middot; <a href="/use-cases/drag-and-drop-outlook-email-to-sharepoint">Drag and drop email to SharePoint</a></div>
+                <div><span>Industries</span> <a href="/industries/legal">Law firms</a> &middot; <a href="/industries/accounting">Accounting firms</a> &middot; <a href="/industries/property-management">Property management</a></div>
+                <div><span>Compare</span> <a href="/compare/">All comparisons</a> &middot; <a href="/compare/harmonie">vs Harmon.ie</a> &middot; <a href="/compare/colligo">vs Colligo</a> &middot; <a href="/compare/macroview">vs MacroView</a></div>
+            </nav>
+            <a href="/pricing">Pricing</a> &middot; <a href="/setup">Setup Guide</a> &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a> &middot; <a href="#" onclick="revealEmail(event, this)">Contact Support</a> &middot; <a href="#" data-cookie-settings>Cookie settings</a><br><br>
+            &copy; 2026 FileMy.Email
+        </footer>
+    </div>
+
+    <script>
+        function revealEmail(e, el) {
+            e.preventDefault();
+            var u = 'support', d = 'filemy.email';
+            var addr = u + '@' + d;
+            el.href = 'mail' + 'to:' + addr;
+            el.textContent = addr;
+            el.onclick = null;
+            window.location.href = el.href;
+        }
+    </script>
+    <script src="/assets/cookie-banner.js" defer></script>
+    <script src="/assets/site-events.js" defer></script>
+</body>
+</html>
