@@ -18,20 +18,20 @@
     })(window,document,'script','dataLayer','GTM-WMH8P2QB');</script>
     <!-- End Google Tag Manager -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Save Outlook Email to SharePoint — One-Click Filing Add-in</title>
-    <meta name="description" content="Save any Outlook email to SharePoint in one click, or automatically as you send it, with smart folder suggestions and metadata columns filled in for you.">
+    <title>How to Save Outlook Email to a SharePoint Library</title>
+    <meta name="description" content="How to save Outlook email to a SharePoint library: the built-in ways (Save as, OneDrive sync, Teams, Power Automate), their limits, and a one-click add-in.">
     <link rel="canonical" href="https://filemy.email/use-cases/save-outlook-email-to-sharepoint">
     <link rel="icon" type="image/png" href="/assets/favicon.png">
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://filemy.email/use-cases/save-outlook-email-to-sharepoint">
-    <meta property="og:title" content="Save Outlook Email to SharePoint — One-Click Filing Add-in">
-    <meta property="og:description" content="Save any Outlook email to SharePoint in one click, or automatically as you send it, with smart folder suggestions and metadata columns filled in for you.">
-    <meta property="og:image" content="https://filemy.email/assets/logo.svg">
+    <meta property="og:title" content="How to Save Outlook Email to a SharePoint Library">
+    <meta property="og:description" content="The built-in ways to get an Outlook email into SharePoint, what each leaves to you, and an add-in that files it in one click.">
+    <meta property="og:image" content="https://filemy.email/assets/screenshots/screenshot-drag-to-folder.png">
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Save Outlook Email to SharePoint — One-Click Filing Add-in">
-    <meta name="twitter:description" content="Save any Outlook email to SharePoint in one click — or automatically when you send it.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Save Outlook Email to a SharePoint Library">
+    <meta name="twitter:description" content="The built-in ways to get an Outlook email into SharePoint, what each leaves to you, and a one-click add-in.">
     <link rel="stylesheet" href="/assets/styles.css">
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -67,10 +67,42 @@
             },
             {
                 "@type": "Question",
+                "name": "Can I save Outlook email to SharePoint without an add-in?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, with extra steps. Save the email as a file (Save as in the new and classic Outlook, Download in Outlook on the web) and upload it to the library, or save it straight into a library you've synced with the OneDrive app. A Teams channel's email address and a Power Automate flow can also put email in SharePoint. The add-in files the email you're reading in one click, to the folder it suggests."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I email a SharePoint document library?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Not in SharePoint in Microsoft 365. Giving a list or library its own email address is a SharePoint Server feature, and a library that took email on-premises stops receiving it once it moves to Microsoft 365. The nearest built-in option is a Teams channel's email address, which saves a forwarded email's attachments to that channel's folder in SharePoint."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I connect Outlook to SharePoint?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Microsoft 365 connects them through other apps: the OneDrive app syncs a SharePoint library to your computer so Outlook can save into it, a Teams channel's email address puts forwarded email in the channel and its attachments in SharePoint, and Power Automate can save new mail to a library. FileMy.Email puts SharePoint inside Outlook: open any SharePoint site you can access in the pane's folder tree, and file the email you're reading in one click."
+                }
+            },
+            {
+                "@type": "Question",
                 "name": "Can I save sent email to SharePoint automatically?",
                 "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Yes. Turn on Save on Send while composing and pick a destination folder. The email files itself seconds after it sends — no extra step required."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can incoming email be filed to SharePoint automatically?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Write a rule, such as a client's email domain, and turn on Auto-Archive. New Inbox mail that your rules or learned folders match files itself after it arrives, without you opening it, and Outlook doesn't need to be open. Clean up files the matching emails among your 200 most recent unfiled Inbox emails in one pass."
                 }
             },
             {
@@ -132,6 +164,15 @@
         .screenshot-slot img { max-width: 100%; height: auto; border: 1px solid #e6e6e6; border-radius: 8px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
         .screenshot-caption { font-size: 0.85rem; color: #888; margin-top: 8px; }
 
+        .howto { padding: 32px 0; border-top: 1px solid #eee; }
+        .howto h2 { font-size: 1.4rem; color: #1a1a1a; margin-bottom: 12px; border: 0; }
+        .howto p { font-size: 1rem; color: #444; margin-bottom: 12px; }
+        .howto ul { list-style: none; margin: 0 0 12px; padding: 0; }
+        .howto ul li { padding: 12px 0; border-bottom: 1px solid #eee; font-size: 0.95rem; color: #555; }
+        .howto ul li:last-child { border-bottom: 0; }
+        .howto ul li strong { color: #1a1a1a; }
+        .related { font-size: 0.92rem; color: #555; margin-top: 16px; }
+
         .lede { padding: 32px 0; border-top: 1px solid #eee; }
         .lede h2 { font-size: 1.4rem; color: #1a1a1a; margin-bottom: 12px; border: 0; }
         .lede p { font-size: 1rem; color: #444; margin-bottom: 12px; }
@@ -148,12 +189,6 @@
         .why-item { background: #f8fafb; border-left: 4px solid #1b6ec2; padding: 16px 20px; border-radius: 0 8px 8px 0; }
         .why-item h3 { font-size: 0.95rem; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
         .why-item p { font-size: 0.88rem; color: #555; }
-
-        .compare-section { padding: 40px 0; border-top: 1px solid #eee; }
-        .compare-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.92rem; }
-        .compare-table th, .compare-table td { padding: 10px 12px; border-bottom: 1px solid #eee; text-align: left; vertical-align: top; }
-        .compare-table th { background: #f8fafb; font-weight: 600; color: #1b6ec2; }
-        .compare-table td:first-child { font-weight: 600; color: #1a1a1a; }
 
         .faq-section { padding: 40px 0; border-top: 1px solid #eee; }
         .faq-section h2 { font-size: 1.4rem; color: #1a1a1a; margin-bottom: 16px; border: 0; }
@@ -181,8 +216,8 @@
 
     <div class="container">
         <header>
-            <h1>Save Outlook Email to SharePoint — in One Click</h1>
-            <p class="tagline">An Outlook add-in that files messages and attachments directly into the right SharePoint library. Smart folder suggestions learn your habits, Save on Send catches outgoing mail automatically, and metadata columns fill themselves in.</p>
+            <h1>How to Save Outlook Email to SharePoint</h1>
+            <p class="tagline">Without an add-in, save the email as a file (Save as, or Download in Outlook on the web) and upload it to the SharePoint library. With FileMy.Email, open the email, accept the SharePoint folder it suggests or pick one, and press File email. There's no file to upload, and Save on Send files the mail you send too.</p>
         </header>
 
         <div class="cta">
@@ -197,6 +232,19 @@
         <div class="screenshot-slot">
             <img src="/assets/screenshots/screenshot-drag-to-folder.png" width="2880" height="1640" alt="FileMy.Email add-in panel inside Outlook, with three emails dragged onto a folder in its SharePoint folder tree" loading="lazy" decoding="async" onerror="this.style.display='none'">
         </div>
+
+        <section class="howto" id="without-an-add-in">
+            <h2>Ways to save Outlook email to SharePoint without an add-in</h2>
+            <p>Microsoft 365 can get an email into a SharePoint library on its own, with more steps. Each way leaves part of the job to you:</p>
+            <ul>
+                <li><strong>Save as, then upload.</strong> In the new Outlook and classic Outlook, use <em>Save as</em>; in Outlook on the web, <em>Download</em> saves the email as an .eml or .msg file. Then open the library in SharePoint and upload the file. It needs nothing installed, but every email is two steps, and the file is named after its subject unless you rename it.</li>
+                <li><strong>Save into a synced library.</strong> Sync the library to your computer with the OneDrive app (the library's <em>Sync</em> button, or a shortcut in OneDrive), then save the email straight into that folder and it uploads itself. Everyone who files sets up the sync on their own computer, and each email is still saved by hand.</li>
+                <li><strong>Email a Teams channel.</strong> A Teams channel can have its own email address. Forward an email to it, and it appears as a post in the channel, with its attachments saved to the channel's folder in SharePoint. Everything lands in that one folder, attachment names get an ID added to the end, and an email with more than 20 attachments, or an attachment over 10 MB, doesn't arrive. Your admin can turn channel email off.</li>
+                <li><strong>Power Automate.</strong> A flow can save new mail to a library on its own: the <em>When a new email arrives</em> trigger, <em>Export email</em> to get the .eml file, and SharePoint's <em>Create file</em>. Someone has to build and maintain it, sending each client's email to its own folder is logic you build into the flow, and the trigger skips emails over 50 MB (or your Exchange limit, if that's lower) and can skip protected ones.</li>
+            </ul>
+            <p><strong>You can't email a SharePoint library.</strong> Giving a list or library its own email address is a SharePoint Server feature. SharePoint in Microsoft 365 doesn't have it, so a library that took email on-premises stops receiving it once it moves to Microsoft 365.</p>
+            <p>FileMy.Email does the job from inside the email you're reading: it suggests the folder, names the file by your template, can fill in the library's columns, and with Save on Send, files the mail you send.</p>
+        </section>
 
         <section class="lede">
             <h2>Stop saving emails to your desktop and uploading them</h2>
@@ -261,36 +309,7 @@
                     <p>Combine sender, subject, recipient and attachment conditions, add exceptions, and see how many Inbox emails a rule matches before you save it.</p>
                 </div>
             </div>
-        </section>
-
-        <section class="compare-section">
-            <h2 class="section-heading">Compared with the built-in options</h2>
-            <table class="compare-table">
-                <thead>
-                    <tr>
-                        <th>Approach</th>
-                        <th>What you give up</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Drag and drop into a SharePoint browser tab</td>
-                        <td>No metadata. No naming convention. Outgoing mail forgotten.</td>
-                    </tr>
-                    <tr>
-                        <td>Outlook's native "Save as" to OneDrive</td>
-                        <td>Personal storage only — not shared SharePoint sites. No folder learning. Manual every time.</td>
-                    </tr>
-                    <tr>
-                        <td>Power Automate flow on a watched folder</td>
-                        <td>Requires an admin to build and maintain. Per-user customization is painful. No interactive folder choice on save.</td>
-                    </tr>
-                    <tr>
-                        <td>FileMy.Email add-in</td>
-                        <td>$10/month for 3 users. That's it.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <p class="related">Filing without opening each email? See <a href="/use-cases/automatic-email-filing">automatic email filing</a> with rules, Auto-Archive and Clean up. Need the attachments as their own files? See <a href="/use-cases/outlook-attachments-to-sharepoint">saving Outlook attachments to SharePoint</a>. By industry: <a href="/industries/legal">law firms</a>, <a href="/industries/accounting">accounting firms</a> and <a href="/industries/property-management">property management</a>.</p>
         </section>
 
         <section class="faq-section">
@@ -300,8 +319,24 @@
                 <p>Install the add-in from the Microsoft Office store, open any email, pick a folder in the side panel (or accept the smart suggestion), and press File email. The email and its attachments upload directly to SharePoint with metadata columns filled in.</p>
             </div>
             <div class="faq-item">
+                <h3>Can I save Outlook email to SharePoint without an add-in?</h3>
+                <p>Yes, with extra steps. Save the email as a file (Save as in the new and classic Outlook, Download in Outlook on the web) and upload it to the library, or save it straight into a library you've synced with the OneDrive app. A Teams channel's email address and a Power Automate flow can also put email in SharePoint. The add-in files the email you're reading in one click, to the folder it suggests.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can I email a SharePoint document library?</h3>
+                <p>Not in SharePoint in Microsoft 365. Giving a list or library its own email address is a SharePoint Server feature, and a library that took email on-premises stops receiving it once it moves to Microsoft 365. The nearest built-in option is a Teams channel's email address, which saves a forwarded email's attachments to that channel's folder in SharePoint.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How do I connect Outlook to SharePoint?</h3>
+                <p>Microsoft 365 connects them through other apps: the OneDrive app syncs a SharePoint library to your computer so Outlook can save into it, a Teams channel's email address puts forwarded email in the channel and its attachments in SharePoint, and Power Automate can save new mail to a library. FileMy.Email puts SharePoint inside Outlook: open any SharePoint site you can access in the pane's folder tree, and file the email you're reading in one click.</p>
+            </div>
+            <div class="faq-item">
                 <h3>Can I save sent email to SharePoint automatically?</h3>
                 <p>Yes — turn on Save on Send while composing and pick a destination folder. The email files itself seconds after it sends.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can incoming email be filed to SharePoint automatically?</h3>
+                <p>Yes. Write a rule, such as a client's email domain, and turn on <a href="/use-cases/automatic-email-filing">Auto-Archive</a>. New Inbox mail that your rules or learned folders match files itself after it arrives, without you opening it, and Outlook doesn't need to be open. Clean up files the matching emails among your 200 most recent unfiled Inbox emails in one pass.</p>
             </div>
             <div class="faq-item">
                 <h3>What format are emails saved in?</h3>
