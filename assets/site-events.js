@@ -4,7 +4,7 @@
  * Pushes events to the dataLayer; Google Tag Manager (GTM-WMH8P2QB) forwards
  * them to GA4 and, once it exists, Google Ads. Consent is applied there.
  *
- *   install_click   a click on a Microsoft Marketplace link (link_url)
+ *   install_click   a click on FileMy.Email's own Microsoft Marketplace listing (link_url)
  *   begin_checkout  the first click on a Stripe Buy button on this page
  *
  * start_trial (transaction_id = the Stripe checkout session) is pushed by
@@ -13,8 +13,15 @@
 (function () {
     var dl = window.dataLayer = window.dataLayer || [];
 
+    // Only our listing counts. The comparison pages also link to competitors'
+    // own Marketplace listings, and a click on one of those is not an install.
+    var OUR_LISTING = 'WA200011735';
+    var installLinks =
+        'a[href*="marketplace.microsoft.com"][href*="' + OUR_LISTING + '"], ' +
+        'a[href*="appsource.microsoft.com"][href*="' + OUR_LISTING + '"]';
+
     document.addEventListener('click', function (e) {
-        var link = e.target.closest && e.target.closest('a[href*="marketplace.microsoft.com"], a[href*="appsource.microsoft.com"]');
+        var link = e.target.closest && e.target.closest(installLinks);
         if (link) dl.push({ event: 'install_click', link_url: link.href });
     }, true);
 
