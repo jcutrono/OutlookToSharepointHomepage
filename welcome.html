@@ -10,6 +10,19 @@
     gtag('set','ads_data_redaction',true);
     try{var fmeConsent=localStorage.getItem('fme_consent');if(fmeConsent==='granted'||fmeConsent==='denied'){gtag('consent','update',{ad_storage:fmeConsent,ad_user_data:fmeConsent,ad_personalization:fmeConsent,analytics_storage:fmeConsent});}}catch(e){}
     </script>
+    <script>
+    // Stripe sends new subscribers here with ?session_id={CHECKOUT_SESSION_ID}, after a
+    // checkout that starts the free trial. Take the ID off the address here, before Google
+    // Tag Manager loads: the Google tag sends the page address with every hit, and the ID
+    // may only go to Google as start_trial's transaction ID (pushed after the GTM snippet).
+    // A clean address also means a reload doesn't record the trial again.
+    var fmeCheckoutSession = (function () {
+        var m = /[?&]session_id=(cs_[A-Za-z0-9_]+)/.exec(location.search);
+        if (!m) return null;
+        try { history.replaceState(null, '', location.pathname); } catch (e) {}
+        return m[1];
+    })();
+    </script>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -17,6 +30,11 @@
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-WMH8P2QB');</script>
     <!-- End Google Tag Manager -->
+    <script>
+    // Record the trial once, after gtm.js so GTM still sees the page load first: the ID goes
+    // to GA4 and Google Ads as the transaction ID.
+    if (fmeCheckoutSession) window.dataLayer.push({ event: 'start_trial', transaction_id: fmeCheckoutSession });
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thanks for signing up — FileMy.Email</title>
     <meta name="robots" content="noindex">
@@ -69,17 +87,6 @@
     </div>
 
     <script>
-        // Stripe sends new subscribers here with ?session_id={CHECKOUT_SESSION_ID}, after a
-        // checkout that starts the free trial. Record it once: the ID goes to Google Ads as the
-        // transaction ID, and it comes off the address so a reload doesn't record it again.
-        (function () {
-            var m = /[?&]session_id=(cs_[A-Za-z0-9_]+)/.exec(location.search);
-            if (!m) return;
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({ event: 'start_trial', transaction_id: m[1] });
-            try { history.replaceState(null, '', location.pathname); } catch (e) {}
-        })();
-
         function revealEmail(e, el) {
             e.preventDefault();
             var u = 'support', d = 'filemy.email';
