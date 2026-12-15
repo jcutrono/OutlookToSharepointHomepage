@@ -82,13 +82,13 @@
 
     <div class="container">
         <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: November 28, 2026</p>
+        <p class="updated">Last updated: December 15, 2026</p>
 
         <p class="lead">This policy explains how <strong>FileMy.Email</strong> handles personal data across two things: our <strong>website</strong> at filemy.email, and the <strong>Outlook add-in</strong> ("the Add-in") that saves your emails and attachments to SharePoint or OneDrive. The two are very different in what they touch, so we describe them separately below.</p>
 
         <h2>Who We Are</h2>
         <p>FileMy.Email is operated by <strong>Practical Software Solutions LLC</strong> ("we", "us", "our"), a company based in the United States. For any privacy question, or to exercise your rights, contact us at <a href="#" onclick="revealEmail(event, this)">support@filemy.email</a>.</p>
-        <p>For visitors and customers in the UK or European Economic Area (EEA), we act as the <em>data controller</em> for personal data collected through our website, and as a <em>data processor</em> acting on your organization's instructions for the limited data the Add-in handles on your behalf.</p>
+        <p>For visitors and customers in the UK or European Economic Area (EEA), we act as the <em>data controller</em> for personal data collected through our website, and as a <em>data processor</em> acting on your organization's instructions for the limited data the Add-in handles on your behalf. The exception is the <a href="#monthly-summary">monthly summary email</a>: we are the data controller for what we use to send it.</p>
 
         <h2>Part A — The Website (filemy.email)</h2>
 
@@ -147,12 +147,14 @@
         <p>Our database, in Microsoft Azure's East US region, holds:</p>
         <ul>
             <li><strong>Filing rules</strong>: what each rule matches and any exceptions to it (sender or recipient addresses or domains, words or phrases from subject lines, and whether an email has attachments), and the SharePoint or OneDrive folder it files to. Folder names are yours and may include client or project names.</li>
-            <li><strong>Filing history</strong>, used to prevent duplicate saves: message identifiers, the saved file name (by default the date, sender name and subject), the folder, a link to the file, and attachment file names.</li>
+            <li><strong>Filing history</strong>, used to prevent duplicate saves and to show you the emails you've filed, on your own history page: message identifiers, the saved file name (by default the date, sender name and subject), the folder, a link to the file, attachment file names, and when the email was filed. It is shown to you and to no one else.</li>
+            <li><strong>Filing counts</strong>: one record for each email filed, with the time, how it was filed (by hand, Auto-Archive or Save on Send), whether its attachments were saved as separate files, and your organization's ID. It never holds the subject, sender, folder or contents. You see your counts on the Add-in's Activity tab and at app.filemy.email/metrics. Your organization's FileMy.Email administrators see a team page with the name and email address of each person with a seat, how many emails they've filed and when they last filed one. That page looks the names and addresses up in your organization's Microsoft 365 directory and doesn't save them.</li>
             <li><strong>Save on Send requests</strong>: the subject, recipient addresses and chosen folder, from when you click Send until the message is filed.</li>
             <li><strong>Activity records</strong>, for the Add-in's Activity tab: for each email Save on Send or Auto-Archive files, or can't file, a message identifier, the folder, whether it was filed (or why not) and when. They never hold the subject, the recipients or the email's contents, and are deleted after 30 days. The Activity tab reads each subject from your mailbox when it shows the list.</li>
             <li><strong>Settings</strong>: file-naming templates, SharePoint column mappings, starred folders, the sender addresses you've asked not to be offered a filing rule for, and other preferences.</li>
+            <li><strong>Monthly summary details</strong>, for the <a href="#monthly-summary">monthly summary email</a>: your email address and whether you are a FileMy.Email administrator, both as of your last sign-in to the Add-in; your time zone, from your browser; whether you've turned the summary off; the last month it was sent; and when you last sent yourself a preview.</li>
             <li><strong>Encrypted Microsoft sign-in tokens</strong>, so Save on Send and Auto-Archive can work when the Add-in is closed. The encryption keys are held separately from the tokens, and are themselves encrypted with a key held in Azure Key Vault.</li>
-            <li><strong>Subscription record</strong>: your organization's Microsoft 365 tenant ID, which users hold licenses, and the billing contact's email address.</li>
+            <li><strong>Subscription record</strong>: your organization's Microsoft 365 tenant ID, which users hold seats, the billing contact's email address and, if the billing contact gets the team's monthly summary, whether they've turned it off and the last month it was sent.</li>
         </ul>
         <p>Our service also keeps <strong>logs</strong> for 30 days. Diagnostic logs contain user and tenant identifiers, message identifiers and error details, and for each filed message its sender address and destination folder. Access logs record each database request and each read of a stored secret, with the identity that made it.</p>
 
@@ -163,13 +165,22 @@
             <li>Copies of any files saved to SharePoint or OneDrive</li>
         </ul>
 
+        <h3 id="monthly-summary">The Monthly Summary Email</h3>
+        <p>On the 1st of each month, we email you a summary of what FileMy.Email did for you: how many emails it filed last month, how they were filed, your total so far, and an estimate of the time saved. It never includes anything about a particular email, such as its subject or sender.</p>
+        <p><strong>Where we send it.</strong> To the email address you sign in to Microsoft 365 with, which we take from your sign-in when you open the Add-in.</p>
+        <p><strong>Who gets it.</strong> Everyone with a seat in an organization whose subscription is active or in a trial. Copies for FileMy.Email administrators also give the team's numbers: seats in use, emails filed, time saved and how many people filed nothing. They don't name anyone. If we have no administrator's address for an organization, the team's numbers go to its billing contact.</p>
+        <p><strong>How to stop it.</strong> Use the <strong>Unsubscribe</strong> link in any monthly summary, or turn the summary off in the Add-in's Settings. You can turn it back on in Settings at any time.</p>
+
+        <h3>Legal Basis for the Monthly Summary (UK / EEA users)</h3>
+        <p>Where UK GDPR or EU GDPR applies, we rely on our <strong>legitimate interest</strong> in telling customers what the service did for them. You can opt out at any time, in either of the ways above.</p>
+
         <h3>Authentication</h3>
         <p>The Add-in uses your organization's existing Microsoft 365 sign-in (OAuth 2.0). We never see or store your password. Your administrator can revoke the Add-in's access at any time in Microsoft Entra, which also stops Save on Send and Auto-Archive.</p>
 
         <h2>How We Share Information</h2>
         <p>We do not sell your personal information. We share data only with the service providers needed to run FileMy.Email:</p>
         <ul>
-            <li><strong>Microsoft</strong> — Microsoft Azure hosts the Add-in's service, its database, logs and encryption keys in the East US region, and sends our internal alert emails. The Add-in reads from and files into your own Microsoft 365 tenant. (<a href="https://privacy.microsoft.com/privacystatement" rel="noopener" target="_blank">privacy statement</a>)</li>
+            <li><strong>Microsoft</strong> — Microsoft Azure hosts the Add-in's service, its database, logs and encryption keys in the East US region, and sends our internal alerts and the monthly summary email. The Add-in reads from and files into your own Microsoft 365 tenant. (<a href="https://privacy.microsoft.com/privacystatement" rel="noopener" target="_blank">privacy statement</a>)</li>
             <li><strong>Google</strong> — website analytics and ad measurement (<a href="https://policies.google.com/privacy" rel="noopener" target="_blank">privacy policy</a>)</li>
             <li><strong>Stripe</strong> — payment processing (<a href="https://stripe.com/privacy" rel="noopener" target="_blank">privacy policy</a>)</li>
             <li><strong>Cloudflare</strong> — DNS for our domains and delivery of our website. Add-in traffic does not pass through Cloudflare. (<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">privacy policy</a>)</li>
@@ -182,7 +193,7 @@
 
         <h2>Data Retention</h2>
         <p>We keep website analytics data for up to 14 months, payment records for as long as required for tax and accounting law, and support correspondence for as long as needed to assist you.</p>
-        <p>Add-in data is kept while your organization's subscription is active. We delete it within 30 days after the subscription is cancelled or we receive a verified deletion request, apart from the payment records above. When an administrator removes a user's seat, they can choose to delete that user's data at the same time. The service's logs are deleted automatically after 30 days, and database backups after 8 hours. Files you have saved stay in your SharePoint or OneDrive and are not affected.</p>
+        <p>Add-in data is kept while your organization's subscription is active. We delete it within 30 days after the subscription is cancelled or we receive a verified deletion request, apart from the payment records above. When an administrator removes a user's seat, they can choose to delete that user's data at the same time. That deletes their email address and monthly summary settings along with the rest of their data, such as their filing rules, history and counts. Once their seat is removed, they no longer get their own monthly summary, whether or not their data is deleted. The service's logs are deleted automatically after 30 days, and database backups after 8 hours. Files you have saved stay in your SharePoint or OneDrive and are not affected.</p>
 
         <h2>Your Privacy Rights</h2>
         <p><strong>UK / EEA residents (GDPR / UK GDPR).</strong> You have the right to access, correct, delete, restrict, or object to our processing of your personal data, to data portability, and to withdraw consent at any time. To exercise these rights, contact us at <a href="#" onclick="revealEmail(event, this)">support@filemy.email</a>. You also have the right to lodge a complaint with your local data protection authority — in the UK, the Information Commissioner's Office (<a href="https://ico.org.uk" rel="noopener" target="_blank">ico.org.uk</a>).</p>
