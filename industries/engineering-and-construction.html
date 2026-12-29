@@ -62,7 +62,7 @@
                 "name": "Can FileMy.Email file email by project number?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Write a rule on the Rules tab with the condition Subject contains and the project number, such as 26104, and pick the project's SharePoint folder. The rule finds the number anywhere in the subject, whoever sent the email. Use the whole number: a short one such as 104 is also found inside 26104. An email without the number needs you to pick its folder, or a rule on something else, such as the project's name."
+                    "text": "Yes. Write a rule on the Rules tab with the condition Subject contains and the project number, such as 26104, and pick the project's SharePoint folder. The rule finds the number anywhere in the subject, whoever sent the email. Use the whole number: a short one such as 104 is also found inside 26104. It doesn't match an email without the number, unless you give the condition a second value, such as the project's name."
                 }
             },
             {
@@ -70,7 +70,7 @@
                 "name": "Why not file by sender, the way most tools do?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Because one architect, contractor or supplier writes about many projects. FileMy.Email does learn from what you file: when no rule of yours covers an email, it remembers the folder for that outside sender's address, which suits someone who only writes about one project. Once it has learned several folders for a sender, it leaves the choice to you: the pane lists them unticked, and Auto-Archive files the email only if a rule you wrote matches it."
+                    "text": "Because one architect, contractor or supplier writes about many projects. FileMy.Email does learn from what you file: when no rule of yours covers an email, it remembers the folder for that outside sender's address. Their next email arrives with that folder ticked, and Auto-Archive, if it's on, files it there. That suits someone who only writes about one project. For a supplier on several, mark your project rules Stop here and remove the learned folder on the Rules tab. Once it has learned several folders for one sender, it leaves the choice to you: the pane lists them unticked, and Auto-Archive files the email only if a rule you wrote matches it."
                 }
             },
             {
@@ -336,11 +336,11 @@
             </div>
             <div class="workflow-step">
                 <h3>One supplier, four projects</h3>
-                <p>A steel supplier writes about four of your projects in a week, all from the same address. Each subject has its project number, so each email goes to its own project's folder.</p>
+                <p>A steel supplier writes about four of your projects in a week, all from the same address. Each subject has its project number, so each email goes to its own project's folder and, with the rules marked Stop here, to no other.</p>
             </div>
             <div class="workflow-step">
                 <h3>An email with no project number</h3>
-                <p>No project rule matches it, so pick the folder yourself: search for the project, or choose it under Recent. If FileMy.Email has learned several folders for that sender, it lists them for you, and files to none of them on its own.</p>
+                <p>No project rule matches it, so FileMy.Email goes by the sender. If it has learned one folder for them, that folder is ticked, and Auto-Archive files the email there. If it has learned several, it lists them and leaves the choice to you. With none, search for the project or choose it under Recent.</p>
             </div>
             <div class="workflow-step">
                 <h3>A new project</h3>
@@ -358,11 +358,11 @@
             <h2>Frequently asked questions</h2>
             <div class="faq-item">
                 <h3>Can FileMy.Email file email by project number?</h3>
-                <p>Yes. Write a rule on the Rules tab with the condition Subject contains and the project number, such as 26104, and pick the project's SharePoint folder. The rule finds the number anywhere in the subject, whoever sent the email. Use the whole number: a short one such as 104 is also found inside 26104. An email without the number needs you to pick its folder, or a rule on something else, such as the project's name.</p>
+                <p>Yes. Write a rule on the Rules tab with the condition Subject contains and the project number, such as 26104, and pick the project's SharePoint folder. The rule finds the number anywhere in the subject, whoever sent the email. Use the whole number: a short one such as 104 is also found inside 26104. It doesn't match an email without the number, unless you give the condition a second value, such as the project's name.</p>
             </div>
             <div class="faq-item">
                 <h3>Why not file by sender, the way most tools do?</h3>
-                <p>Because one architect, contractor or supplier writes about many projects. FileMy.Email does learn from what you file: when no rule of yours covers an email, it remembers the folder for that outside sender's address, which suits someone who only writes about one project. Once it has learned several folders for a sender, it leaves the choice to you: the pane lists them unticked, and Auto-Archive files the email only if a rule you wrote matches it.</p>
+                <p>Because one architect, contractor or supplier writes about many projects. FileMy.Email does learn from what you file: when no rule of yours covers an email, it remembers the folder for that outside sender's address. Their next email arrives with that folder ticked, and Auto-Archive, if it's on, files it there. That suits someone who only writes about one project. For a supplier on several, mark your project rules Stop here and remove the learned folder on the Rules tab. Once it has learned several folders for one sender, it leaves the choice to you: the pane lists them unticked, and Auto-Archive files the email only if a rule you wrote matches it.</p>
             </div>
             <div class="faq-item">
                 <h3>Does filing a thread include our own replies?</h3>
