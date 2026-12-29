@@ -70,7 +70,7 @@
                 "name": "Why not file by sender, the way most tools do?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Because one architect, contractor or supplier writes about many projects. FileMy.Email does learn from what you file: when no rule of yours covers an email, it remembers the folder for that outside sender's address. Their next email arrives with that folder ticked, and Auto-Archive, if it's on, files it there. That suits someone who only writes about one project. For a supplier on several, mark your project rules Stop here and remove the learned folder on the Rules tab. Once it has learned several folders for one sender, it leaves the choice to you: the pane lists them unticked, and Auto-Archive files the email only if a rule you wrote matches it."
+                    "text": "Because one architect, contractor or supplier writes about many projects. FileMy.Email does learn from what you file: when no rule of yours covers an email, it remembers the folder for that outside sender's address. Their next email arrives with that folder ticked, and Auto-Archive, if it's on, files it there. That suits someone who only writes about one project. For a supplier on several, mark your project rules Stop here, and remove a learned folder on the Rules tab if it picks the wrong project. Once it has learned several folders for one sender, it leaves the choice to you: the pane lists them unticked, and Auto-Archive files the email only if a rule you wrote matches it."
                 }
             },
             {
@@ -86,7 +86,7 @@
                 "name": "Can we set up rules for all our projects at once?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. The Rules tab opens a rules page in your browser, where Import CSV takes a file with one rule on each row, under the headings Match, Value and Folder: subject, 26104, 2026/26104 Harbour Street/Emails. You pick a library you've filed to or starred a folder in, the folders have to be there already, and you see what each row would do before anything is added. A file can have up to 500 rows. Rules are each person's own, so a colleague imports the same file."
+                    "text": "Yes. The Rules tab opens a rules page in your browser, where Import CSV takes a file with one rule on each row, under the headings Match, Value and Folder: subject, 26104, 2026/26104 Harbour Street/Emails. You pick a library your rules already file to, or one you've starred a folder in. The folders have to be there already, and you see what each row would do before anything is added. A file can have up to 500 rows. Rules are each person's own, so a colleague imports the same file."
                 }
             },
             {
@@ -284,13 +284,13 @@
             <div class="shot-row">
                 <figure>
                     <img src="/assets/screenshots/feature-rule-offer-project.png" width="638" height="644" alt="After an email is filed, the pane asks: File emails like this to 26104 Harbour Street, Emails from now on? Subject has 26104 is ticked and the sender isn't, and the rule matches 4 recent inbox emails not yet filed, with Create rule, Edit first and Not now." loading="lazy" decoding="async">
-                    <figcaption>File a project's first email by hand, and the pane offers a rule for the rest.</figcaption>
+                    <figcaption>File an email from outside your firm by hand, and the pane can offer a rule for the ones that follow.</figcaption>
                 </figure>
                 <div>
                     <p>A supplier on four of your projects writes about all of them from one address. The project number in the subject tells them apart, so put the rule on that: <em>Subject contains 26104</em>.</p>
                     <ul>
                         <li><strong>Whoever sent it:</strong> the rule finds the number anywhere in the subject, from the architect, the contractor or someone in your own office.</li>
-                        <li><strong>Offered as you file:</strong> the pane picks a number like 26104 out of the subject. Tick it, untick the sender and press <strong>Create rule</strong>.</li>
+                        <li><strong>Offered as you file:</strong> when no rule covers an outside sender's email, the pane can offer one, with a number like 26104 picked out of the subject. Tick it, untick the sender and press <strong>Create rule</strong>.</li>
                         <li><strong>One project, one folder:</strong> mark the rule <em>Stop here</em>, and no rule below it, and no folder learned from the sender, files the email as well.</li>
                         <li><strong>With or without you:</strong> the folder arrives ticked when you open a matching email, and Auto-Archive can file new mail in your Inbox by the same rules.</li>
                     </ul>
@@ -307,7 +307,7 @@
                 </div>
                 <div class="why-item">
                     <h3>Find the folder by its number</h3>
-                    <p>Type 26104, or a word from the project's name, into <em>Search folders in every site</em> and pick the folder. Star the projects you're on to keep them at the top of Recent.</p>
+                    <p>Type 26104, or a word from the project's name, into <em>Search folders in every site</em> and pick the folder. Star the projects you're on, and Recent keeps up to five of them at the top.</p>
                 </div>
                 <div class="why-item">
                     <h3>Drag a selection onto a folder</h3>
@@ -340,11 +340,11 @@
             </div>
             <div class="workflow-step">
                 <h3>An email with no project number</h3>
-                <p>No project rule matches it, so FileMy.Email goes by the sender. If it has learned one folder for them, that folder is ticked, and Auto-Archive files the email there. If it has learned several, it lists them and leaves the choice to you. With none, search for the project or choose it under Recent.</p>
+                <p>No project rule matches it, so FileMy.Email goes by the sender. If it has learned one folder for them, that folder is ticked, and Auto-Archive, if it's on, files the email there. If it has learned several, it lists them and leaves the choice to you. With none, search for the project or choose it under Recent.</p>
             </div>
             <div class="workflow-step">
                 <h3>A new project</h3>
-                <p>Make its folder from the pane, on its parent's row in the folder tree, and file the first email there. Accept a rule on its number, and the next email about it arrives with the folder ticked.</p>
+                <p>Make its folder from the pane, on its parent's row in the folder tree, and file the first email there. If it's from outside your firm, the pane can offer a rule on the project number. If it's a colleague's, write the rule on the Rules tab. The next email with that number arrives with the folder ticked.</p>
             </div>
             <div class="workflow-step">
                 <h3>A change is disputed</h3>
@@ -362,7 +362,7 @@
             </div>
             <div class="faq-item">
                 <h3>Why not file by sender, the way most tools do?</h3>
-                <p>Because one architect, contractor or supplier writes about many projects. FileMy.Email does learn from what you file: when no rule of yours covers an email, it remembers the folder for that outside sender's address. Their next email arrives with that folder ticked, and Auto-Archive, if it's on, files it there. That suits someone who only writes about one project. For a supplier on several, mark your project rules Stop here and remove the learned folder on the Rules tab. Once it has learned several folders for one sender, it leaves the choice to you: the pane lists them unticked, and Auto-Archive files the email only if a rule you wrote matches it.</p>
+                <p>Because one architect, contractor or supplier writes about many projects. FileMy.Email does learn from what you file: when no rule of yours covers an email, it remembers the folder for that outside sender's address. Their next email arrives with that folder ticked, and Auto-Archive, if it's on, files it there. That suits someone who only writes about one project. For a supplier on several, mark your project rules Stop here, and remove a learned folder on the Rules tab if it picks the wrong project. Once it has learned several folders for one sender, it leaves the choice to you: the pane lists them unticked, and Auto-Archive files the email only if a rule you wrote matches it.</p>
             </div>
             <div class="faq-item">
                 <h3>Does filing a thread include our own replies?</h3>
@@ -370,7 +370,7 @@
             </div>
             <div class="faq-item">
                 <h3>Can we set up rules for all our projects at once?</h3>
-                <p>Yes. The Rules tab opens a rules page in your browser, where Import CSV takes a file with one rule on each row, under the headings Match, Value and Folder: <code>subject</code>, <code>26104</code>, <code>2026/26104 Harbour Street/Emails</code>. You pick a library you've filed to or starred a folder in, the folders have to be there already, and you see what each row would do before anything is added. A file can have up to 500 rows. Rules are each person's own, so a colleague imports the same file.</p>
+                <p>Yes. The Rules tab opens a rules page in your browser, where Import CSV takes a file with one rule on each row, under the headings Match, Value and Folder: <code>subject</code>, <code>26104</code>, <code>2026/26104 Harbour Street/Emails</code>. You pick a library your rules already file to, or one you've starred a folder in. The folders have to be there already, and you see what each row would do before anything is added. A file can have up to 500 rows. Rules are each person's own, so a colleague imports the same file.</p>
             </div>
             <div class="faq-item">
                 <h3>Does it track RFIs, submittals or change orders?</h3>
